@@ -81,7 +81,7 @@ EXTRAS.ataque = (s, a) => {
   const d = s.datos, est = a?.items?.get?.(d.estilo), nodmg = op(est, "nodmg")[0], o = OPTIONS[d.opcion] ?? {}, filas = d.blancos.map((b, i) => {
     const x = actorDe(b), bs = [];
     if (!b.def && x?.type === "hero" && !d.sorpresa && !b.dano) bs.push({ do: "defender", i, icon: "fa-shield-halved", l: t("Defend"), for: "target" }); if (!b.def && x?.type === "vehicle" && !b.dano) bs.push({ do: "defenderVehiculo", i, icon: "fa-shield-halved", l: t("VehicleDodge"), for: "target" });
-    if (b.da && !b.dano) { if (nodmg) bs.push({ do: "efecto", i, icon: "fa-hand-fist", l: t("ApplyEffect"), for: "author" }); else if (o.sin) bs.push({ do: "maniobra", i, icon: "fa-check", l: t("ApplyManeuver"), for: "author" }); if (!nodmg && !(o.sin && d.opcion !== "disarm") && !a?.items?.get?.(d.arma)?.system.nodmg) bs.push({ do: "danar", i, icon: "fa-burst", l: t("RollDamage"), for: "author", cls: "fw-fuerte" }); }
+    if (b.da && !b.dano) { if (nodmg) bs.push({ do: "efecto", i, icon: "fa-hand-fist", l: t("ApplyEffect"), for: "author" }); else if (o.sin && !b.nota) bs.push({ do: "maniobra", i, icon: "fa-check", l: t("ApplyManeuver"), for: "author" }); if (!nodmg && !(o.sin && d.opcion !== "disarm") && !a?.items?.get?.(d.arma)?.system.nodmg) bs.push({ do: "danar", i, icon: "fa-burst", l: t("RollDamage"), for: "author", cls: "fw-fuerte" }); }
     return { n: b.name, dif: b.dif, de: b.de, da: b.da, no: !b.da, rp: b.rp, l: b.da ? t("HitBy", { n: b.rp }) : t("MissBy", { n: -b.rp }), nota: b.nota ?? "", botones: bs.map(boton) };
   });
   return { sinExito: true, filas, lineas: [est ? `${t("Style")}: ${esc(est.name)}` : "", d.opcion !== "none" ? t(`Option.${d.opcion}`) : "", d.loc !== "none" ? t(`Loc.${d.loc}`) : ""].filter(Boolean) };
@@ -169,11 +169,11 @@ export async function herir(a, golpe) {
   const nivel = unr ? (golpe === 6 ? 6 : 4) : R.acumula(s.wound, golpe); await ponNivel(a, nivel); await marca(a, "prone"); l.push(t(`WoundText.${WOUNDS[nivel]}`, { n: nivel === 4 ? await nD6(10) : 0 })); if (nivel < 4 && enTurno(a)) await a.update({ "system.done": 99 }); return { antes, l };
 }
 const enTurno = a => !!game.combat?.started && a.type === "hero";
-export async function restaura(a, f) { await a.update({ "system.wound": f.wound, "system.stuns": f.stuns, "system.stunRounds": f.stunRounds, "system.mortalRounds": f.mortalRounds, "system.stable": f.stable, ...(f.sp !== undefined ? { "system.spirit.value": f.sp, "system.spirit.corrupt": f.spc } : {}) }); for (const id of ["stunned", "unconscious", "prone", "mortal", "dead", "paralyzed", "burning"]) await marca(a, id, f.st.includes(id)); }
+export async function restaura(a, f) { if (f.v) return a.update({ "system.veryLight": f.v.veryLight, "system.marks": f.v.marks, "system.state": f.v.state }); await a.update({ "system.wound": f.wound, "system.stuns": f.stuns, "system.stunRounds": f.stunRounds, "system.mortalRounds": f.mortalRounds, "system.stable": f.stable, ...(f.sp !== undefined ? { "system.spirit.value": f.sp, "system.spirit.corrupt": f.spc } : {}) }); for (const id of ["stunned", "unconscious", "prone", "mortal", "dead", "paralyzed", "burning"]) await marca(a, id, f.st.includes(id)); }
 /** Aplica el resultado de una tarjeta de daño. Lo hace el dueño del blanco o el director. */
 async function aplicaDano(s, g) {
   const d = s.datos, x = actorDe(d.blanco); if (!x || d.hecho) return s; let l = [];
-  if (x.type === "vehicle") { const { danaVehiculo } = await import("./viaje.mjs"); l = await danaVehiculo(x, d.marca); d.hecho = true; d.nota = l.join(" "); return s; }
+  if (x.type === "vehicle") { const { danaVehiculo } = await import("./viaje.mjs"); d.antes = { v: { veryLight: x.system.veryLight, marks: { ...x.system.marks }, state: x.system.state } }; l = await danaVehiculo(x, d.marca); d.hecho = true; d.nota = l.join(" "); return s; }
   if (d.clase === "herida") { const r = await herir(x, g ?? d.golpe); d.antes = r.antes; l = r.l; }
   else {
     d.antes = foto(x); const e = x.system.spirit; if (d.clase === "drena" && e) await x.update({ "system.spirit.value": Math.max(0, e.value - Math.max(0, d.rp)) });
@@ -184,7 +184,7 @@ async function aplicaDano(s, g) {
 }
 /** Espíritu robado: lo que pase del máximo corrompe tanto permanente como sobre (página 66). */
 async function roba(a, n) { if (!a) return; const e = a.system.spirit, total = e.value + n, exceso = Math.max(0, total - e.max); const u = { "system.spirit.value": total, "system.spirit.corrupt": Math.min(total, e.corrupt + Math.min(n, exceso)), "system.spirit.corruptPerm": Math.min(e.max, e.corruptPerm + exceso) }; return a.isOwner ? a.update(u) : null; }
-GM.dano = async ({ id, g }, user) => { const m = game.messages.get(id), s = m && estado(m); if (!s || s.tipo !== "dano" || s.datos.hecho) return null; const x = actorDe(s.datos.blanco); if (!manda(user, x) && !(x?.type === "bastard" && manda(user, deUuid(s.a)))) return null; await aplicaDano(s, [4, 6].includes(g) && x.type === "bastard" ? g : undefined); await guarda(m, s); return true; };
+GM.dano = async ({ id, g }, user) => { const m = game.messages.get(id), s = m && estado(m); if (!s || s.tipo !== "dano" || s.datos.hecho) return null; const x = actorDe(s.datos.blanco); if (!manda(user, x) && !(x?.type === "bastard" && manda(user, deUuid(s.a)))) return null; await aplicaDano(s, [4, 6].includes(g) && x.type === "bastard" ? g : undefined); await guarda(m, s); if (x.type === "hero" && x.system.wound >= 4) await ofreceConsecuencia(x); return true; };
 
 /** Lo que pasa tras una defensa, según el estilo del defensor. */
 async function trasDefensa(x, est, s, i, total) {
@@ -216,7 +216,7 @@ export const HACER = {
     if (act) { b.nota = t("NowOpposed", { n: est.name }); await guarda(m, s); const { usarEstilo } = await import("./kungfu.mjs"); return usarEstilo(est, { blanco: x }); }
     b.nota = [t(`Effect.${o.fx}`), o.tabla ? tx(R.fila(o.tabla, b.rp)) : tx(o.n)].filter(Boolean).join(": "); if (x) await ponEstado(x, o.fx, s.a); return guarda(m, s);
   },
-  async maniobra(d, m) { const s = estado(m), b = s.datos.blancos[d.i], x = actorDe(b), k = s.datos.opcion; if (b.dano) return; if (k !== "disarm") b.dano = true; b.nota = t(`ManeuverText.${k}`); if (x) { if (k === "knockdown") await ponEstado(x, "prone", s.a); if (k === "entangle") await ponEstado(x, "held", s.a); if (["knockdown", "push"].includes(k)) await daTemporal(x, { l: t(`Option.${k}`), w: "attr:reflexes", p: -6 }); } return guarda(m, s); },
+  async maniobra(d, m) { const s = estado(m), b = s.datos.blancos[d.i], x = actorDe(b), k = s.datos.opcion; if (b.dano) return; if (b.nota) return; if (k !== "disarm") b.dano = true; b.nota = t(`ManeuverText.${k}`); if (x) { if (k === "knockdown") await ponEstado(x, "prone", s.a); if (k === "entangle") await ponEstado(x, "held", s.a); if (["knockdown", "push"].includes(k)) await daTemporal(x, { l: t(`Option.${k}`), w: "attr:reflexes", p: -6 }); } return guarda(m, s); },
   async resistir(d, m, e) {
     const s = estado(m), q = s.datos, x = actorDe(q.blanco); if (q.soak || !x) return; if (x.type === "vehicle") { const p = x.system.toughness + x.system.armor + 6 * R.escala(x.system.scale, deUuid(q.atacante)?.system.scale ?? 1).dano, r = await tirar(x, { p, partes: [{ l: t("Attr.toughness"), p }], tags: ["soakv"], titulo: t("ResistToughness"), sub: x.name, tipo: "resistir", libre: true, sinPena: true, espiritu: false }, { rapido: true }); q.soak = { v: r.getFlag(ID, "s").total, l: t("Attr.toughness") }; cierraDano(s); return guarda(m, s); }
     const r = await tiraAguante(x, q, { rapido: e?.shiftKey }); if (!r) return; const z = r.getFlag(ID, "s"); q.soak = { v: z.total, l: z.datos.l }; cierraDano(s); return guarda(m, s);
@@ -227,7 +227,7 @@ export const HACER = {
     const n = Math.max(0, Math.min(e.value, v?.n ?? 0)); if (!n || !(await paga(x, n, { dano: true }))) return; q.gastado = (q.gastado ?? 0) + n; cierraDano(s); return guarda(m, s);
   },
   async deslizar(d, m) { const s = estado(m), v = await pregunta({ titulo: t("SlideBack"), contenido: campo(t("Meters"), lista("n", { 1: "5 m", 2: "10 m" }, 2)) }); if (!v) return; s.datos.deslizado = Number(v.n); cierraDano(s); return guarda(m, s); },
-  async aplicar(d, m) { const s = estado(m), x = actorDe(s.datos.blanco); if (s.datos.hecho) return; if (!x?.isOwner) return delegar("dano", { id: m.id, g: d.g }); await aplicaDano(s, d.g); await guarda(m, s); if (x.type === "hero" && x.system.wound >= 4 && x.system.wound < 7) await ofreceConsecuencia(x); },
+  async aplicar(d, m) { const s = estado(m), x = actorDe(s.datos.blanco); if (s.datos.hecho) return; if (!x?.isOwner || game.users.activeGM) return delegar("dano", { id: m.id, g: d.g }); await aplicaDano(s, d.g); await guarda(m, s); if (x.type === "hero" && x.system.wound >= 4 && x.system.wound < 7) await ofreceConsecuencia(x); },
   async deshacer(d, m) { const s = estado(m), x = actorDe(s.datos.blanco); if (!s.datos.antes) return; await restaura(x, s.datos.antes); s.datos.antes = null; s.datos.deshecho = true; return guarda(m, s); },
   async danoA(d, m) { const l = blancos(); if (!l.length) return ui.notifications.warn(t("SelectTargets")); const s0 = estado(m); for (const b of l) { const s = foundry.utils.deepClone(s0); s.datos.blanco = { uuid: b.uuid, token: b.token, name: b.name }; s.sub = b.name; await resisteFijo(s); const { pintaTarjeta } = await import("./tirada.mjs"); await publica(deUuid(s.a), await pintaTarjeta(s), { s }); } s0.datos.hecho = true; return guarda(m, s0); },
   /** Una herida grave se cambia por una Consecuencia: herido dos veces y un aspecto temporal (página 153). */
@@ -259,7 +259,7 @@ export async function curaNatural(a, { bonus = 0 } = {}) {
 }
 EXTRAS.curar = s => ({ sinExito: true, lineas: [`<strong class="fw-golpe">${s.datos.a === s.datos.de ? t("NoChange") : `${t(`Wound.${WOUNDS[s.datos.de]}`)} → ${t(`Wound.${WOUNDS[s.datos.a]}`)}`}</strong>`] });
 export async function curaMedica(medico, paciente) {
-  if (!paciente) return void ui.notifications.warn(t("SelectPatient")); const w = paciente.system.wound, dif = R.MEDICA[w] ?? 5;
+  if (!paciente) return void ui.notifications.warn(t("SelectPatient")); const w = paciente.system.wound; if (w < 2 && !paciente.system.stuns) return void ui.notifications.info(t("NothingToHeal", { n: paciente.name })); const dif = R.MEDICA[w] ?? 5;
   return tirar(medico, { k: "medicine", titulo: t("MedicalHealing"), sub: `${paciente.name}: ${t(`Wound.${WOUNDS[Math.max(w, paciente.system.stuns ? 1 : 0)]}`)}`, dif, tipo: "medicina", datos: { p: paciente.uuid, de: w } });
 }
 EXTRAS.medicina = s => { const n = R.cura(s.datos.de, s.rp ?? -1), cambia = n !== s.datos.de || (s.datos.de < 2 && s.exito); return { lineas: s.datos.hecho ? [`<em>${t("Applied")}</em>`] : [cambia ? `<strong class="fw-golpe">${t(`Wound.${WOUNDS[s.datos.de]}`)} → ${t(`Wound.${WOUNDS[n]}`)}</strong>` : t("NoChange"), t("OncePerDay")], botones: cambia && !s.datos.hecho ? [{ do: "medicina", icon: "fa-kit-medical", l: t("ApplyResult"), for: "author", cls: "fw-fuerte" }] : [] }; };

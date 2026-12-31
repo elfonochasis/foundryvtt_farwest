@@ -58,6 +58,8 @@ class ChatMessage extends Documento {
   get documentName() { return "ChatMessage"; } get isOwner() { return game.user.isGM || this.author === game.user; }
   static getSpeaker({ actor } = {}) { return { alias: actor?.name }; }
   static async create(d) { const m = new ChatMessage(d); game.messages.set(m.id, m); return m; }
+  /** v14: el modo decide los destinatarios y pisa los que hubiera. */
+  static applyMode(d, m) { d.whisper = { gm: [director.id], blind: [director.id], self: [game.user.id] }[m] ?? []; return d; }
   static applyRollMode() {} static getWhisperRecipients() { return [director]; }
 }
 
@@ -100,8 +102,8 @@ Object.assign(globalThis, {
   document: window.document, HTMLElement: window.HTMLElement, FormData: window.FormData, Event: window.Event, Item, Actor, ChatMessage, Roll, Combat, Hooks: { on() {}, once() {} },
   fromUuidSync: u => registro.get(u) ?? null, fromUuid: async u => registro.get(u) ?? null,
   canvas: { tokens: { controlled: [], placeables: [] }, grid: { measurePath: ([a, b]) => ({ distance: Math.hypot(a.x - b.x, a.y - b.y) }) } }, ui: { notifications: { warn: nota, info: nota, error: nota } },
-  CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Combat: {}, ChatMessage: {}, queries: {}, Dice: { randomUniform: Math.random, rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
-  game: { user: director, combat: null, combats: new Coleccion(), actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Coleccion(), i18n: { lang: "es", localize: loc, format: (k, d) => loc(k).replace(/{(\w+)}/g, (_, x) => { if (d[x] === undefined) throw new Error(`falta {${x}} en ${k}`); return d[x]; }) }, users: Object.assign([director, jugador], { activeGM: director }), settings: { get: (a, k) => { if (k === "rollMode" || k === "messageMode") return "publicroll"; if (!ajustes.has(k)) throw new Error(`ajuste sin registrar: ${k}`); return clon(ajustes.get(k)); }, set: async (a, k, v) => ajustes.set(k, v) } },
+  CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Combat: {}, ChatMessage: { modes: { public: {}, gm: {}, blind: {}, self: {} } }, queries: {}, Dice: { randomUniform: Math.random, rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
+  game: { user: director, combat: null, combats: new Coleccion(), actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Coleccion(), i18n: { lang: "es", localize: loc, format: (k, d) => loc(k).replace(/{(\w+)}/g, (_, x) => { if (d[x] === undefined) throw new Error(`falta {${x}} en ${k}`); return d[x]; }) }, users: Object.assign([director, jugador], { activeGM: director }), settings: { get: (a, k) => { if (k === "rollMode") return "publicroll"; if (k === "messageMode") return "public"; if (!ajustes.has(k)) throw new Error(`ajuste sin registrar: ${k}`); return clon(ajustes.get(k)); }, set: async (a, k, v) => ajustes.set(k, v) } },
   foundry: {
     abstract: { TypeDataModel }, documents: {}, data: { fields: { NumberField: Numero, StringField: Texto, BooleanField: Campo, HTMLField: Texto, SchemaField: Esquema, ArrayField: Lista, ObjectField: Objeto } },
     utils: { getProperty: get, setProperty: set, debounce: f => f, deepClone: clon, mergeObject: mezclar, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },

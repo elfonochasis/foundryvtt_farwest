@@ -1,14 +1,26 @@
 # Lo que falta por probar
 
-El sistema pasa sus pruebas en un Foundry simulado, con las plantillas y los datos reales, y el importador se ha probado con el PDF en Chromium. No se ha abierto aún en un Foundry de verdad. Conviene mirar, en este orden:
+## Probado en Foundry 14.371
 
-1. Que el mundo cargue sin errores en la consola, en v14 y en v13.
-2. Crear un héroe, cerrar la ventana a medias y volver a abrirla.
-3. Atacar entre dos navegadores: defensa, resistencia, quemar Espíritu, aplicar y deshacer, con un jugador y el Narrador conectados.
-4. Un duelo entero entre dos jugadores.
-5. Iniciativa por asaltos con varias fichas sin rango no vinculadas.
-6. Arrastrar armas, estilos y habilidades a la barra de macros.
-7. Importar el arte del manual en un servidor remoto.
-8. La hoja con módulos que cambian el tema de Foundry.
+Con dos sesiones abiertas a la vez, Narrador y jugador, y la consola sin errores:
+
+- Crear un héroe entero, cerrar a medias y seguir, y pulsar dos veces en terminar.
+- Tiradas con Espíritu, aspectos, Destino y repetición.
+- Ataques con todos los tipos de arma y todas las maniobras cuerpo a cuerpo.
+- Defensa, resistencia, quemar Espíritu, aplicar, deshacer y cambiar una herida por una Consecuencia. También con los dos aplicando a la vez.
+- Iniciativa en cada asalto, aturdidos y heridos de muerte. Un duelo entero.
+- Conducir, disparar desde un vehículo, esquivar y recibir daño.
+- La mesa del Narrador, con sus generadores, premios, tratos y peligros.
+- Mejorar, especialidades, fin de aventura y curación natural.
+- La barra de macros, los atajos, los permisos de quien solo mira y la recarga en mitad de un combate.
+- Las 42 fichas y los 530 objetos de los compendios en español, con la interfaz clara y la oscura, en ventanas estrechas y en inglés.
+
+## Falta
+
+1. Foundry 13: el sistema está preparado, pero no se ha abierto en esa versión.
+2. Importar el arte con el PDF completo dentro de Foundry. La lectura del PDF está probada aparte, y dentro de Foundry solo se ha probado con un archivo que no es el manual.
+3. Un servidor remoto, con varios jugadores y conexión lenta.
+4. Módulos que cambian el tema de Foundry.
+5. Ascender de rango con el botón del Narrador.
 
 Si algo falla, **Soporte → Informar de un error** rellena el diagnóstico.

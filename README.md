@@ -22,7 +22,7 @@ https://github.com/elfonochasis/foundryvtt_farwest/releases/latest/download/syst
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
-> Las reglas están comprobadas con los ejemplos del manual y con partidas simuladas, pero esta primera versión no se ha probado aún en un Foundry real. En la [wiki](docs/wiki/Lo-que-falta-por-probar.md) está la lista de lo que conviene mirar primero.
+> Las reglas están comprobadas con los ejemplos del manual, y el sistema se ha probado en Foundry 14.371 con un Narrador y un jugador conectados a la vez. En la [wiki](docs/wiki/Lo-que-falta-por-probar.md) está lo probado y lo que falta.
 
 ## La hoja
 

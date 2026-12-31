@@ -22,10 +22,10 @@ export class FWCombat extends Combat {
   async rollAll() { return this.rollInitiative(this.combatants.filter(c => c.initiative === null).map(c => c.id)); }
   async rollNPC() { return this.rollInitiative(this.combatants.filter(c => c.initiative === null && c.isNPC).map(c => c.id)); }
   /** Tira para cada uno; los iguales sin rango comparten tirada, como permite el manual. Solo el director. */
-  async reparte(l) {
+  async reparte(l, { nuevo = false } = {}) {
     const grupo = new Map(), ups = [], filas = [], actual = this.combatant?.id;
     for (const c of l) { const a = c.actor, g = a.type === "bastard" && lee("groupInitiative") ? `g${c.actorId}` : c.id; if (!grupo.has(g)) { const x = await tiraIniciativa(a); grupo.set(g, x); if (!c.hidden) filas.push({ n: c.name, v: x.total, c: x.codigo }); } ups.push({ _id: c.id, initiative: grupo.get(g).total + R.dados(base(a, "wits").p) / 100 }); }
-    await this.updateEmbeddedDocuments("Combatant", ups, { turnEvents: false }); if (this.started && actual && this.turn !== null) { const i = this.turns.findIndex(c => c.id === actual); if (i >= 0 && i !== this.turn) await this.update({ turn: i }, { turnEvents: false }); }
+    await this.updateEmbeddedDocuments("Combatant", ups, { turnEvents: false }); if (this.started && actual && this.turn !== null) { const i = nuevo ? Math.max(0, this.turns.findIndex(c => !c.defeated)) : this.turns.findIndex(c => c.id === actual); if (i >= 0 && i !== this.turn) await this.update({ turn: i }, { turnEvents: false }); }
     if (filas.length) await publica(null, await pintar("chat-nota", { titulo: this.round ? t("InitiativeRound", { n: this.round }) : t("Initiative"), tabla: filas.sort((a, b) => b.v - a.v) }), {}, { rolls: [...grupo.values()].map(x => x.r) }); return this;
   }
   async startCombat() { if (game.user.isGM && lee("initiative") !== "manual") await this.rollAll(); return super.startCombat(); }
@@ -37,7 +37,7 @@ export async function empiezaAsalto(c) {
     if (s.stunRounds > 0) { u["system.stunRounds"] = s.stunRounds - 1; if (s.stunRounds === 1) await marca(a, "stunned", false); } if (Object.keys(u).length) await a.update(u);
     if (c.round > 1 && s.wound === 5 && !s.stable && lee("automate")) { const n = s.mortalRounds + 1, r = await nD6(2); await a.update({ "system.mortalRounds": n }); if (r < n) { await ponNivel(a, 6); await aviso(a, t("Wound.killed"), [t("DiesText", { n: a.name, r, m: n })], { tono: "mal" }); } else await aviso(a, t("Wound.mortal"), [t("HoldsOn", { n: a.name, r, m: n })], { tono: "mal" }); } }
   for (const a of game.actors.filter(q => q.type === "vehicle" && q.system.veryLight > 0)) await a.update({ "system.veryLight": a.system.veryLight - 1 });
-  if (c.round > 1 && lee("initiative") === "round") await c.reparte(c.combatants.filter(x => !x.defeated && x.actor && persona(x.actor)));
+  if (c.round > 1 && lee("initiative") === "round") await c.reparte(c.combatants.filter(x => !x.defeated && x.actor && persona(x.actor)), { nuevo: true });
 }
 GM.iniciativa = ({ id, ids }, user) => { const c = game.combats.get(id); return c?.reparte([].concat(ids).map(i => c.combatants.get(i)).filter(x => x && manda(user, x.actor))).then(() => true); };
 

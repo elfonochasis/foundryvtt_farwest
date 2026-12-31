@@ -11,7 +11,8 @@
 .farwest.fw-hoja>.window-content{padding:0;overflow:hidden;background:var(--fw-negro);display:flex;flex-direction:column;min-height:0}
 .farwest.fw-hoja .window-content>[data-application-part]{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden auto;container:fw/inline-size;scrollbar-color:var(--fw-rojo) var(--fw-negro)}
 .farwest .fw-pagina{position:relative;flex:1 0 auto;color:var(--fw-crema)}
-.farwest.fw-hoja :is(button,input,select),.farwest.fw-dialogo :is(button,input,select){font:inherit;text-shadow:none;box-shadow:none}
+/* Solo dentro de la ventana: los botones de la cabecera son iconos y perderían su letra. */
+:is(.farwest.fw-hoja,.farwest.fw-dialogo) .window-content :is(button,input,select){font:inherit;text-shadow:none;box-shadow:none}
 .farwest.fw-hoja .window-content button{width:auto;height:auto;min-height:0;margin:0;padding:0;background:none;border:0;border-radius:0;color:inherit;display:inline-flex;align-items:center;justify-content:flex-start;gap:6px;text-align:start;line-height:1.2;cursor:pointer;white-space:normal}
 .farwest.fw-hoja .window-content button:is(:hover,:focus-visible){color:var(--fw-vivo)}
 .farwest.fw-hoja .window-content :is(button,[role=button],input,select,summary):focus-visible{outline:2px solid var(--fw-laton);outline-offset:2px}
@@ -23,6 +24,7 @@
 .farwest.fw-hoja input::placeholder{color:currentColor;opacity:.6}
 .farwest.fw-hoja :is(h1,h2,h3,p,ul,ol,dl,dd){margin:0;padding:0;border:0;text-shadow:none}
 .farwest.fw-hoja :is(h1,h2,h3){font-family:var(--fw-t);font-weight:400;line-height:1.1;letter-spacing:0}
+.farwest :where(h1,h2,h3){color:inherit}
 .farwest.fw-hoja ul{list-style:none}.farwest.fw-hoja li{margin:0}
 .farwest.fw-hoja img{border:0;max-width:none}
 .farwest.fw-hoja .window-content .fw-mini{width:28px;height:28px;justify-content:center;font-size:21px;font-weight:700;flex:none}
@@ -124,7 +126,7 @@
 /* ---------- Objeto ---------- */
 .farwest.fw-objeto .fw-pagina{background:var(--fw-crema);color:var(--fw-negro);padding:0 24px 24px}
 .farwest.fw-objeto .fw-cab-o{display:flex;gap:18px;align-items:center;margin:0 -24px 14px;padding:20px 24px 26px;background:var(--fw-negro);color:var(--fw-crema);clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),0 100%)}.farwest .fw-cab-o img{width:92px;height:92px;object-fit:cover;border-radius:50%;cursor:pointer}.farwest .fw-cab-o div{flex:1}
-.farwest.fw-objeto.fw-hoja .fw-pagina .fw-cab-o input[type=text]{height:46px;font:400 29px var(--fw-t);padding:0;background:none;border:0;color:var(--fw-claro)}.farwest.fw-objeto :is(.fw-campos,section) :is(input[type=text],input[type=number],select){background:rgb(90 59 43/.14);color:var(--fw-negro);border-color:var(--fw-tinto)}.farwest.fw-objeto select option{background:var(--fw-crema);color:var(--fw-negro)}
+.farwest.fw-objeto.fw-hoja .fw-pagina .fw-cab-o textarea{display:block;width:100%;height:auto;min-height:0;resize:none;overflow:hidden;font:400 clamp(20px,calc(190cqi/var(--letras,16)),29px)/1.15 var(--fw-t);padding:0;background:none;border:0;color:var(--fw-claro)}.farwest.fw-objeto :is(.fw-campos,section) :is(input[type=text],input[type=number],select){background:rgb(90 59 43/.14);color:var(--fw-negro);border-color:var(--fw-tinto)}.farwest.fw-objeto select option{background:var(--fw-crema);color:var(--fw-negro)}
 .farwest .fw-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 18px;align-items:end;font-size:15px}.farwest .fw-campos>:is(.fw-ancho,.fw-aviso,.fw-checks,p){grid-column:1/-1}.farwest .fw-par{display:flex;gap:8px}.farwest .fw-checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0 16px}
 .farwest.fw-objeto h2{font-size:22px;color:var(--fw-rojo);margin:18px 0 4px}.farwest.fw-objeto .fw-aviso{color:var(--fw-tinto)}.farwest.fw-objeto .fw-texto{margin-top:18px;font-size:17px}.farwest .fw-chips{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:700}.farwest.fw-hoja .window-content button.on{font-weight:700}
 .farwest.fw-objeto.fw-hoja .window-content button:is(:hover,:focus-visible){color:var(--fw-tinto)}
@@ -166,7 +168,7 @@
 .fw-carta{position:relative;overflow:hidden;padding:8px 12px 12px;display:grid;gap:6px;color:var(--fw-crema);background:var(--fw-negro);font:15px/1.35 var(--fw-c)}.fw-carta :is(h3,p,ul,ol){margin:0;padding:0;border:0}.fw-carta ol,.fw-carta ul{list-style:none}.fw-carta li{margin:0}
 .fw-carta>img{position:absolute;right:0;top:0;width:108px;height:108px;object-fit:cover;object-position:50% 8%;border:0;mask-image:linear-gradient(100deg,transparent 12%,#000 70%),linear-gradient(#000 50%,transparent);mask-composite:intersect;opacity:.85}
 .fw-carta header{position:relative;display:grid;padding-inline-end:78px}.fw-carta h3{font:400 21px/1.1 var(--fw-t);color:var(--fw-claro);overflow-wrap:anywhere}
-.fw-total{position:relative;display:flex;gap:14px;align-items:center}.fw-total strong{font:400 60px/1 var(--fw-t);color:var(--fw-claro)}.fw-tirada.bien .fw-total strong{color:var(--fw-laton)}.fw-tirada.mal .fw-total strong{color:var(--fw-vivo)}
+.fw-total{position:relative;display:flex;gap:14px;align-items:center}.fw-total strong{flex:none;white-space:nowrap;overflow-wrap:normal;font:400 60px/1 var(--fw-t);color:var(--fw-claro)}.fw-tirada.bien .fw-total strong{color:var(--fw-laton)}.fw-tirada.mal .fw-total strong{color:var(--fw-vivo)}
 .fw-carta .fw-dados{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px}.fw-dados li{width:27px;height:27px;display:grid;place-items:center;background:var(--fw-crema);color:var(--fw-negro);font-weight:700;font-size:16px}.fw-dados li.s,.fw-dados li.e{border-radius:50%;background:var(--fw-laton)}.fw-dados li.s{box-shadow:0 0 0 2px var(--fw-negro),0 0 0 4px var(--fw-laton);margin-inline:3px}.fw-dados li.one{background:var(--fw-rojo);color:#fff}.fw-dados li.f{opacity:.45;text-decoration:line-through 2px var(--fw-rojo)}
 .fw-resultado b{font:400 20px var(--fw-t);color:var(--fw-claro)}.fw-critico{color:var(--fw-laton);font-weight:700}.fw-pifia{color:#ff8a75;font-weight:700}.fw-joss{color:#ff8a75}.fw-joss.buena{color:var(--fw-laton)}.fw-asp{font-style:italic}
 .fw-carta strong.fw-golpe{font:400 21px/1.2 var(--fw-t);color:var(--fw-claro)}.fw-blanco{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:5px 0}.fw-blanco b{font-size:17px}.fw-blanco.da>span{color:var(--fw-laton);font-weight:700}.fw-blanco.no>span{color:#ff8a75}.fw-blanco :is(small,p,.fw-botones){grid-column:1/-1;font-size:14px}
@@ -178,3 +180,10 @@
 .fw-duelista{display:grid;grid-template-columns:46px 1fr auto;gap:0 12px;align-items:center}.fw-duelista img{width:46px;height:46px;object-fit:cover;object-position:50% 10%;border:0;grid-row:span 2}.fw-duelista b{font-size:18px}.fw-duelista strong{font:400 32px/1 var(--fw-t);color:var(--fw-claro);grid-row:span 2;grid-column:3;grid-row-start:1}.fw-duelista span{grid-column:2}.fw-duelista .fw-botones{grid-column:1/-1}.fw-duelista.primero strong{color:var(--fw-laton)}.fw-duelista.pierde b{color:#ff8a75}
 @media (prefers-reduced-motion:no-preference){.farwest .fw-tambor.gira{animation:fw-gira .5s cubic-bezier(.2,.8,.2,1) both}@keyframes fw-gira{from{rotate:-60deg}}}
 .farwest.fw-objeto .fw-fila>input[type=number]{flex:0 0 74px}.farwest.fw-objeto .fw-fila>input[type=text]:first-child{flex:3 1 120px}.farwest.fw-objeto .fw-fila>input[data-cod]{flex:0 0 70px}.farwest .fw-sube+.fw-sube{margin-top:1px}
+.farwest.fw-objeto .fw-campos label:has([name="system.wtype"]){grid-column:span 2}
+.farwest.fw-heroe .fw-leyenda .fw-fila>input{flex:1 1 0;min-width:0}.farwest.fw-heroe .fw-leyenda .fw-fila>select{flex:0 0 116px;width:116px}
+/* Foundry recorta el texto a la altura mínima y le pone su propio scroll: aquí crece con lo escrito, y al editar da sitio. */
+.farwest.fw-hoja prose-mirror.inactive{height:auto;overflow:visible}.farwest.fw-hoja prose-mirror.inactive>.editor-content{position:relative;height:auto;overflow:visible;inset:auto;padding-inline-end:26px}.farwest.fw-hoja prose-mirror.active{min-height:260px}
+/* La condición de un modificador va en su propia línea: son frases. */
+.farwest.fw-objeto .fw-fila:has([name$=".cond"]){flex-wrap:wrap;margin-bottom:14px}.farwest.fw-objeto .fw-fila:has([name$=".cond"])>select{flex:2 1 150px}.farwest.fw-objeto .fw-fila>[name$=".cond"]{order:9;flex:1 0 100%}
+.farwest.fw-hoja .window-content .fw-marcav:not(.on) b{color:var(--fw-crema)}

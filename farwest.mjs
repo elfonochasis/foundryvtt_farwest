@@ -9,7 +9,7 @@ import { usarEstilo } from "./module/kungfu.mjs";
 import { duelo, FWCombat } from "./module/combate.mjs";
 import { alPintar } from "./module/chat.mjs";
 import { HojaBastardo, HojaHeroe, HojaObjeto, HojaVehiculo } from "./module/hojas.mjs";
-import { Creacion } from "./module/creacion.mjs";
+import { crearHeroe } from "./module/creacion.mjs";
 import { abrirPanel, pedir, refresca } from "./module/panel.mjs";
 import { buscarLaminas, importarManual, ropa } from "./module/manual.mjs";
 import { lengua } from "./module/packs.mjs";
@@ -19,7 +19,7 @@ const { ID, RUTA, t } = C;
 registrarSoporte({ id: ID, tipo: "system", titulo: "Far West", repo: "https://github.com/elfonochasis/foundryvtt_farwest" });
 
 Hooks.once("init", () => {
-  game.farwest = { config: C, probar, atacar, usarEstilo, duelo, panel: abrirPanel, crear: a => new Creacion(a).render({ force: true }), macro };
+  game.farwest = { config: C, probar, atacar, usarEstilo, duelo, panel: abrirPanel, crear: a => crearHeroe(a), macro };
   CONFIG.Actor.documentClass = FWActor; CONFIG.Item.documentClass = FWItem; CONFIG.Combat.documentClass = FWCombat; CONFIG.Combat.initiative = { formula: "1d6", decimals: 2 };
   Object.assign(CONFIG.Actor.dataModels, ACTORS); Object.assign(CONFIG.Item.dataModels, ITEMS); CONFIG.queries[QUERY] = alPreguntar;
   CONFIG.Actor.trackableAttributes = { hero: { bar: ["spirit"], value: ["destiny"] }, bastard: { bar: [], value: [] }, vehicle: { bar: [], value: [] } };
@@ -62,5 +62,6 @@ Hooks.on("getSceneControlButtons", c => {
 function macro(tipo, nombre) { return conHeroe(a => { if (tipo === "skill") return probar(a, nombre); const i = a.items.find(x => x.type === tipo && x.name === nombre); return !i ? void ui.notifications.warn(t("NotFound", { a: a.name, n: nombre })) : tipo === "weapon" ? atacar(a, i) : tipo === "style" ? usarEstilo(i) : i.sheet.render({ force: true }); }); }
 Hooks.on("hotbarDrop", (barra, d, hueco) => {
   const i = d.type === "Item" ? fromUuidSync(d.uuid) : null, orden = d.type === "fwSkill" ? ["skill", d.k, d.name, C.icono("dado")] : ["weapon", "style"].includes(i?.type) ? [i.type, i.name, i.name, i.img] : null; if (!orden) return;
-  Macro.implementation.create({ name: orden[2], type: "script", img: orden[3], command: `game.farwest.macro(${JSON.stringify(orden[0])}, ${JSON.stringify(orden[1])});` }).then(m => game.user.assignHotbarMacro(m, hueco)); return false;
+  const command = `game.farwest.macro(${JSON.stringify(orden[0])}, ${JSON.stringify(orden[1])});`, ya = game.macros.find(m => m.command === command && m.isOwner);
+  Promise.resolve(ya ?? Macro.implementation.create({ name: orden[2], type: "script", img: orden[3], command })).then(m => game.user.assignHotbarMacro(m, hueco)); return false;
 });

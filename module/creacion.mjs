@@ -38,6 +38,9 @@ export function resultado(s) {
   return { rank: s.rank, attrs, kungfu: c.fin.kungfu, kf: s.kf, adds, specs, righteous: justo, clan: s.clan, created: true, spirit: { base, value: base }, money: { talons: 0, dollars: s.dollars, bits: 0 }, aspects: [["bg", "background"], ["oc", "occupation"], ["hi", "trait"], ["lo", "trait"], ...rasgos.map(k => [k, "trait"])].map(([k, kind]) => ({ text: s.asp[k].trim(), kind })).concat({ text: s.neg.trim(), kind: "negative" }).filter(a => a.text), virtues: s.virtue ? [s.virtue] : [] };
 }
 
+const abiertas = new Map();
+/** Un solo asistente por héroe: pulsar otra vez trae al frente el que ya hay. */
+export function crearHeroe(actor) { const v = abiertas.get(actor.uuid); if (v) return v.rendered ? v.bringToFront?.() : v; const n = new Creacion(actor); abiertas.set(actor.uuid, n); return n.render({ force: true }); }
 export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super(o); this.actor = actor; this.s = foundry.utils.mergeObject(nuevo(), foundry.utils.deepClone(actor.getFlag(ID, "alta") ?? {})); if (!this.s.name && !/^(Actor|Héroe|Hero)\b/.test(actor.name)) this.s.name = actor.name; }
   static DEFAULT_OPTIONS = {
@@ -53,6 +56,8 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/creacion.hbs`, scrollable: [""] } };
+  /** Los desplegables abiertos siguen abiertos al volver a pintar. */
+  abre = {};
   pinta() { return this.render(); }
   /** Plantilla impresa: atributos, kung fu y clan ya puestos; quedan las habilidades y los aspectos. */
   plantilla(k) {
@@ -61,15 +66,16 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   async _onRender(ctx, o) {
     await super._onRender(ctx, o); this.element.querySelectorAll("[data-campo]").forEach(i => i.addEventListener("change", () => { foundry.utils.setProperty(this.s, i.dataset.campo, i.type === "number" ? Number(i.value) || 0 : i.value); if (i.dataset.campo.startsWith("specs.")) this.s.specs = Object.values(this.s.specs); return this.pinta(); }));
-    const q = this.element.querySelector("[data-filtra]"); q?.addEventListener("input", () => { const v = q.value.toLowerCase(); this.element.querySelectorAll("[data-estilo-n]").forEach(b => { b.hidden = !b.dataset.estiloN.toLowerCase().includes(v); }); });
+    this.element.querySelectorAll("[data-abre]").forEach(d => d.addEventListener("toggle", () => { this.abre[d.dataset.abre] = d.open; }));
+    const q = this.element.querySelector("[data-filtra]"); if (q && this.filtro) q.value = this.filtro; const filtra = () => { this.filtro = q.value; const v = q.value.toLowerCase(); this.element.querySelectorAll("[data-estilo-n]").forEach(b => { b.hidden = !b.dataset.estiloN.toLowerCase().includes(v); }); }; q?.addEventListener("input", filtra); if (this.filtro) filtra();
   }
-  async close(o) { if (this.actor.isOwner && !this.actor.system.created && game.actors?.has(this.actor.id)) await this.actor.setFlag(ID, "alta", this.s); return super.close(o); }
+  async close(o) { abiertas.delete(this.actor.uuid); if (this.actor.isOwner && !this.actor.system.created && game.actors?.has(this.actor.id)) await this.actor.setFlag(ID, "alta", this.s); return super.close(o); }
   async _prepareContext() {
     const s = this.s, c = cuentas(s), F = fallos(s), o = origen(s.bg), of = oficio(s.oc), dO = delOrigen(s.bg), estilos = await porTipo("style"), ing = await porTipo("device"); this.bonos = new Map(estilos.map(i => [i.system.key, i.system]));
     const paso = (c2, k, v, l, x = {}) => ({ c: c2, k, v, l, ...x }), rasgo = l => l.map(([k, n, [min, max], page, d]) => ({ k, l: tx(n), d: tx(d), page, n: s.edges[k] ?? 0, rango: min === max ? `${min}D` : `${min}D–${max}D`, on: !!s.edges[k], nota: s.notes[k] ?? "" })).sort((a, b) => a.l.localeCompare(b.l)), at = Object.entries({ ...s.attrs, kungfu: s.kungfu }), alto = Math.max(...ATTRS.map(k => c.fin[k])), bajo = Math.min(...ATTRS.map(k => c.fin[k]));
     const orden = ["origen", "oficio", "atributos", "habilidades", "rasgos", "kungfu", "aspectos", "nombre"], bonusKf = Object.fromEntries(KF.map(k => [k, s.styles.reduce((x, e) => x + (this.bonos.get(e)?.skill === k ? this.bonos.get(e).bonus : 0), 0)]));
     return {
-      s, pasos: orden.map((k, i) => ({ k, n: i + 1, l: t(`Step.${k}`), mal: F.some(f => f[0] === k) })), F: Object.fromEntries(orden.map(k => [k, F.filter(f => f[0] === k).map(([, q, d]) => t(`Fix.${q}`, d ?? {}))])), quedan: F.length, listo: !F.length,
+      s, abre: this.abre, pasos: orden.map((k, i) => ({ k, n: i + 1, l: t(`Step.${k}`), mal: F.some(f => f[0] === k) })), F: Object.fromEntries(orden.map(k => [k, F.filter(f => f[0] === k).map(([, q, d]) => t(`Fix.${q}`, d ?? {}))])), quedan: F.length, listo: !F.length,
       plantillas: G.PLANTILLAS.map(p => ({ k: p[0], l: tx(p[1]), sub: tx(clan(p[0])[1]), on: s.tpl === p[0] })), rangos: RANK_KEYS.map(k => ({ k, l: t(`Rank.${k}`), d: t(`RankText.${k}`), on: s.rank === k, no: !!s.tpl })), origenes: G.ORIGENES.map(q => ({ k: q[0], l: tx(q[1]), on: q[0] === s.bg })), origen: o && { l: tx(o[1]), d: tx(o[4]), attrs: s.tpl ? null : dO.attrs.map(k => ({ k, l: nomAttr(k), on: s.bgAttr === k })), sk: dO.sk.map(k => paso("bgSk", k, s.bgSk[k] ? `+${s.bgSk[k]}` : "0", nombreClave(k), { on: !!s.bgSk[k] })) },
       oficios: G.OFICIOS.map(q => ({ k: q[0], l: tx(q[1]), on: q[0] === s.oc })).sort((a, b) => a.l.localeCompare(b.l)), oficio: of && { l: tx(of[1]), d: tx(of[3]), sk: delOficio(s.oc).map(k => paso("ocSk", k, s.ocSk[k] ? `+${s.ocSk[k]}` : "0", nombreClave(k), { on: !!s.ocSk[k], nota: /scholar:\d/.test(k) ? { c: `notes.scholar${k.at(-1)}`, v: s.notes[`scholar${k.at(-1)}`] ?? "" } : null })) },
       atributos: at.map(([k, v]) => ({ k, c: k === "kungfu" ? "kungfu" : "attrs", l: nomAttr(k), v: R.cod(v), fin: s.bgAttr === k && !s.tpl ? R.cod(v + 1) : "", d: t(`AttrText.${k}`) })), at: { t: R.cod(c.totalAt), g: R.cod(c.gastoAt), q: R.cod(Math.abs(c.totalAt - c.gastoAt)), pasa: c.gastoAt > c.totalAt }, kf: KF.map(k => ({ k, l: nomSkill(k), v: R.cod(s.kf[k]), fin: bonusKf[k] ? R.cod(s.kf[k] + bonusKf[k]) : "" })), kfq: { t: R.cod(c.kfTotal), q: R.cod(Math.abs(c.kfTotal - c.kfGasto)) },
@@ -79,7 +85,9 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
       aspectos: [["bg", "AspBackground"], ["oc", "AspOccupation"], ["hi", "AspHigh"], ["lo", "AspLow"], ...["r0", "r1", "r2"].slice(0, c.r.aspects).map(k => [k, "AspRank"])].map(([k, l]) => ({ k, v: s.asp[k], l: t(l, { n: ATTRS.filter(q => c.fin[q] === (k === "hi" ? alto : bajo)).map(nomAttr).join(" / ") }) })), virtudes: Object.fromEntries(VIRTUES.map(k => [k, t(`Virtue.${k}`)])), virtudD: t(`VirtueText.${s.virtue || "courage"}`)
     };
   }
-  async terminar() {
+  /** Dos pulsaciones seguidas no crean dos veces. */
+  async terminar() { if (this.acabando) return; this.acabando = true; try { return await this.acaba(); } finally { this.acabando = false; } }
+  async acaba() {
     const s = this.s, F = fallos(s), a = this.actor; if (F.length && !(await confirma(t("CreateHero"), `${t("FinishAnyway")}<ul class="fw-puntos">${F.map(([, k, d]) => `<li>${t(`Fix.${k}`, d ?? {})}</li>`).join("")}</ul>`))) return;
     const items = await copias([s.bg && `background.${s.bg}`, s.oc && `occupation.${s.oc}`, s.clan && `clan.${s.clan}`, ...s.styles.map(k => `style.${k}`), ...s.gadgets.map(k => `device.${k}`), ...Object.keys(s.edges).map(k => `edge.${k}`)].filter(Boolean)); for (const i of items) { if (i.type === "edge") { i.system.value = s.edges[i.system.key]; i.system.note = s.notes[i.system.key] ?? ""; } if (i.type === "style") i.system.paid = 0; }
     const viejos = a.items.filter(i => ["background", "occupation", "clan", "style", "edge"].includes(i.type)).map(i => i.id); if (viejos.length) await a.deleteEmbeddedDocuments("Item", viejos); const d = resultado(s), p = s.tpl && G.PLANTILLAS.find(x => x[0] === s.tpl);

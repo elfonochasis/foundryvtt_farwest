@@ -13,7 +13,8 @@ export const boton = ({ do: accion, icon = "", l, for: para = "owner", cls = "",
 export async function publica(actor, content, flags = {}, extra = {}) {
   const m = { speaker: ChatMessage.getSpeaker(actor ? { actor } : {}), content, flags: { [ID]: flags }, ...extra };
   if (m.rolls?.length) m.sound = CONFIG.sounds?.dice;
-  return ChatMessage.create(aplicarModo(m));
+  // El modo del chat pisa los destinatarios: un susurro ya sabe para quién es.
+  return ChatMessage.create(m.whisper?.length ? m : aplicarModo(m));
 }
 export const aviso = async (actor, titulo, lineas = [], { botones = [], flags = {}, tono = "", ...extra } = {}) =>
   publica(actor, await pintar("chat-nota", { titulo, actor: actor?.name, img: retrato(actor), lineas: [].concat(lineas).filter(Boolean), botones: botones.map(boton), tono }), flags, extra);
@@ -76,8 +77,8 @@ export const actorDe = b => deUuid(b?.token)?.actor ?? deUuid(b?.uuid);
 export const GM = {};
 export const QUERY = `${ID}.haz`;
 export async function delegar(que, datos) {
-  if (game.user.isGM) return GM[que](datos, game.user);
-  const dj = game.users.activeGM; if (!dj) return void ui.notifications.warn(t("NeedGM"));
+  const dj = game.users.activeGM; if (game.user.isGM && (!dj || dj === game.user)) return alPreguntar({ que, datos }, { user: game.user });
+  if (!dj) return void ui.notifications.warn(t("NeedGM"));
   return dj.query(QUERY, { que, datos }, { timeout: 30000 });
 }
 let cola = Promise.resolve();

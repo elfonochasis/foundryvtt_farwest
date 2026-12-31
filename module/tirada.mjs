@@ -134,10 +134,12 @@ export async function paga(a, n, { aspecto = "", dano = false } = {}) {
 export const EXTRAS = {};
 export async function pintaTarjeta(s) {
   const a = deUuid(s.a), x = EXTRAS[s.tipo]?.(s, a) ?? {}, bs = [];
-  if (s.gasto + (s.despues ?? 0) < lee("maxSpirit") + (s.asp0 ? 1 : 0) && !s.asp && !s.cerrada && a?.type === "hero") bs.push({ do: "masSalvaje", icon: "fa-fire", l: t("AddWild"), tip: t("AddWildTip"), cls: "fw-suave" });
-  if (!s.asp && !(s.gasto + (s.despues ?? 0)) && !s.cerrada && a?.type === "hero") bs.push({ do: "repite", icon: "fa-rotate", l: t("TagReroll"), tip: t("TagRerollTip"), cls: "fw-suave" });
+  // Con el resultado ya aplicado, o el daño ya tirado, la tirada no se toca.
+  const cerrada = s.cerrada || s.datos?.hecho || s.datos?.blancos?.some(b => b.dano);
+  if (s.gasto + (s.despues ?? 0) < lee("maxSpirit") + (s.asp0 ? 1 : 0) && !s.asp && !cerrada && a?.type === "hero") bs.push({ do: "masSalvaje", icon: "fa-fire", l: t("AddWild"), tip: t("AddWildTip"), cls: "fw-suave" });
+  if (!s.asp && !(s.gasto + (s.despues ?? 0)) && !cerrada && a?.type === "hero") bs.push({ do: "repite", icon: "fa-rotate", l: t("TagReroll"), tip: t("TagRerollTip"), cls: "fw-suave" });
   if (s.asp && !s.devuelto && s.exito !== false && !s.cerrada) bs.push({ do: "recupera", icon: "fa-arrow-rotate-left", l: t("RefundSpirit"), for: "gm", cls: "fw-suave" });
-  if (s.pifia && lee("critical") === "ask" && !s.anulado) bs.push({ do: "anula", icon: "fa-xmark", l: t("CancelHighest"), for: "gm", cls: "fw-suave" });
+  if (s.pifia && lee("critical") === "ask" && !s.anulado && !cerrada) bs.push({ do: "anula", icon: "fa-xmark", l: t("CancelHighest"), for: "gm", cls: "fw-suave" });
   const quit = { v: s.quitado, hecho: false }, dado = (v, salvaje, extra = false) => { const q = !salvaje && s.quitado && v === s.quitado && !quit.hecho; if (q) quit.hecho = true; return { v, salvaje, extra, fuera: q, seis: v === 6, uno: salvaje && !extra && v === 1 }; };
   const dados = [...s.normales.map(v => dado(v, false)), ...s.salvajes.map(v => dado(v, false, true)), ...s.salvaje.map(v => dado(v, true))];
   const j = s.joss ?? {}, d = {
