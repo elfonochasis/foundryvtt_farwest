@@ -39,6 +39,8 @@ export function modosMensaje() {
 
 /** Aplica un modo (de cualquiera de las dos versiones) a los datos de un mensaje, en el sitio. */
 export function aplicarModo(datos, modo) {
+  // El modo pisa los destinatarios: un susurro que ya sabe para quién es se queda como está.
+  if (!modo && datos.whisper?.length) return datos;
   if (usaModos()) {
     const m = modo ? (DE_V13[modo] ?? modo) : modoActual();
     const r = ChatMessage.applyMode(datos, m in CONFIG.ChatMessage.modes ? m : "public");
