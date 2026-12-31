@@ -1,0 +1,3 @@
+<article class="fw-carta fw-nota{{#if tono}} {{tono}}{{/if}}">{{#if img}}<img src="{{img}}" alt="">{{/if}}<header><h3>{{titulo}}</h3>{{#if actor}}<span>{{actor}}</span>{{/if}}</header>{{#each lineas}}<p>{{{this}}}</p>{{/each}}
+{{#if tabla}}<ol class="fw-tabla">{{#each tabla}}<li><span>{{n}}</span><small>{{c}}</small><b>{{v}}</b></li>{{/each}}</ol>{{/if}}
+{{#if botones}}<div class="fw-botones">{{#each botones}}<button type="button" class="{{cls}}" data-do="{{accion}}" data-for="{{para}}" data-datos="{{datos}}" {{#if tip}}data-tooltip="{{tip}}"{{/if}}><i class="fa-solid {{icon}}" inert></i> {{l}}</button>{{/each}}</div>{{/if}}</article>

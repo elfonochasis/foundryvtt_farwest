@@ -1,0 +1,5 @@
+<div class="fw-heridas" role="group" aria-label="{{localize "FW.Wounds"}}">
+  <div class="fw-estado"><strong>{{herida}}</strong>{{#if pena}}<span>{{localize "FW.PenaltyAll" n=pena}}</span>{{/if}}{{#if heridaD}}<span>{{heridaD}}</span>{{/if}}</div>
+  <div class="fw-balazos">{{#each balazos}}<button type="button" class="fw-balazo{{#if on}} on{{/if}}" data-action="herida" data-n="{{n}}" aria-pressed="{{on}}" aria-label="{{l}}" data-tooltip="{{l}}"></button>{{/each}}
+  <span class="fw-aturde" data-tooltip="{{localize "FW.StunTip" n=aturde.max}}"><button type="button" class="fw-mini" data-action="aturdido" data-n="-1" aria-label="{{localize "FW.Less"}}">−</button><b>{{aturde.n}}/{{aturde.max}}</b><button type="button" class="fw-mini" data-action="aturdido" data-n="1" aria-label="{{localize "FW.More"}}">+</button><em>{{localize "FW.Stuns"}}</em></span></div>
+</div>

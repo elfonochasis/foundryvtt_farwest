@@ -1,0 +1,3 @@
+<article class="fw-carta fw-duelo"><div class="fw-ojos" aria-hidden="true"></div><header><h3>{{localize "FW.DuelTitle"}}</h3><span>{{fase}}</span></header>
+{{#each p}}<div class="fw-duelista{{#if primero}} primero{{/if}}{{#if pierde}} pierde{{/if}}"><img src="{{img}}" alt=""><b>{{n}}</b>{{#if banco}}<span>{{localize "FW.Banked" n=banco}}</span>{{/if}}<strong>{{v}}</strong>{{#if botones}}<div class="fw-botones">{{#each botones}}<button type="button" class="{{cls}}" data-do="{{accion}}" data-for="{{para}}" data-datos="{{datos}}"><i class="fa-solid {{icon}}" inert></i> {{l}}</button>{{/each}}</div>{{/if}}</div>{{/each}}
+{{#if nota}}<p>{{nota}}</p>{{/if}}</article>

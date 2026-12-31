@@ -1,0 +1,351 @@
+{
+  "id": "farwest",
+  "title": "Far West",
+  "type": "system",
+  "description": "Sistema para Far West, el juego de rol de wuxia y western de Adamant Entertainment: creación guiada, D6Plus con Dado Salvaje, Espíritu y Joss, 80 estilos de kung fu, duelos, heridas, vehículos y mesa del Narrador. / System for Far West, Adamant Entertainment's wuxia-western RPG. Spanish and English.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "farwest.mjs"
+  ],
+  "styles": [
+    "styles/farwest.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "hero": {
+        "htmlFields": [
+          "bio",
+          "notes"
+        ]
+      },
+      "bastard": {
+        "htmlFields": [
+          "special",
+          "notes"
+        ]
+      },
+      "vehicle": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "style": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "edge": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "background": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "occupation": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "clan": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "device": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "heroes-es",
+      "label": "Héroes de plantilla",
+      "path": "packs/heroes-es",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bastards-es",
+      "label": "Gente y animales",
+      "path": "packs/bastards-es",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vehicles-es",
+      "label": "Vehículos",
+      "path": "packs/vehicles-es",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "styles-es",
+      "label": "Estilos de kung fu",
+      "path": "packs/styles-es",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "weapons-es",
+      "label": "Armas",
+      "path": "packs/weapons-es",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear-es",
+      "label": "Bienes, armaduras e ingenios",
+      "path": "packs/gear-es",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "traits-es",
+      "label": "Clanes, orígenes, ventajas y defectos",
+      "path": "packs/traits-es",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tables-es",
+      "label": "Tablas",
+      "path": "packs/tables-es",
+      "type": "RollTable",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules-es",
+      "label": "Pantalla del Narrador",
+      "path": "packs/rules-es",
+      "type": "JournalEntry",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "heroes-en",
+      "label": "Template heroes",
+      "path": "packs/heroes-en",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bastards-en",
+      "label": "People and varmints",
+      "path": "packs/bastards-en",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "vehicles-en",
+      "label": "Vehicles",
+      "path": "packs/vehicles-en",
+      "type": "Actor",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "styles-en",
+      "label": "Kung fu styles",
+      "path": "packs/styles-en",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "weapons-en",
+      "label": "Weapons",
+      "path": "packs/weapons-en",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "gear-en",
+      "label": "Goods, armor and devices",
+      "path": "packs/gear-en",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "traits-en",
+      "label": "Clans, backgrounds, Edges and Flaws",
+      "path": "packs/traits-en",
+      "type": "Item",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tables-en",
+      "label": "Tables",
+      "path": "packs/tables-en",
+      "type": "RollTable",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rules-en",
+      "label": "Narrator's screen",
+      "path": "packs/rules-en",
+      "type": "JournalEntry",
+      "system": "farwest",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Far West (español)",
+      "sorting": "m",
+      "color": "#8f1712",
+      "packs": [
+        "heroes-es",
+        "bastards-es",
+        "vehicles-es",
+        "styles-es",
+        "weapons-es",
+        "gear-es",
+        "traits-es",
+        "tables-es",
+        "rules-es"
+      ]
+    },
+    {
+      "name": "Far West (English)",
+      "sorting": "m",
+      "color": "#8f1712",
+      "packs": [
+        "heroes-en",
+        "bastards-en",
+        "vehicles-en",
+        "styles-en",
+        "weapons-en",
+        "gear-en",
+        "traits-en",
+        "tables-en",
+        "rules-en"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "spirit",
+  "url": "https://github.com/elfonochasis/foundryvtt_farwest",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_farwest/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_farwest/releases/latest/download/farwest.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_farwest/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_farwest#readme",
+  "changelog": "https://github.com/elfonochasis/foundryvtt_farwest/releases"
+}

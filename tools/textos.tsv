@@ -1,0 +1,837 @@
+Aboard|Subir a bordo|Get aboard
+Accept|Aceptar|Accept
+AcceptDeal|Acepto|I'll take it
+Actions|Acciones|Actions
+ActionsPlanned|acciones este asalto; llevas {d}|actions this round; {d} used
+ActionsRound|Acciones en el asalto|Actions this round
+Activity|Actividad|Activity
+Add|Añadir|Add
+AddAspect|Añadir aspecto|Add aspect
+AddComponent|Añadir componente|Add component
+AddModifier|Añadir modificador|Add modifier
+AddNotable|Añadir habilidad|Add skill
+AddSpec|Añadir especialidad|Add specialization
+AddWild|Otro Dado Salvaje|Another Wild Die
+AddWildTip|Gasta 1 de Espíritu y suma un Dado Salvaje a esta tirada|Spend 1 Spirit to add a Wild Die to this roll
+Adopt|Adoptar|Adopt
+Adventure|Aventura|Adventure
+Against|contra {n}|against {n}
+AgainstWhat|¿De qué te defiendes?|Defending against?
+AimRounds|Asaltos apuntando|Rounds aiming
+AimToDamage|Puntería mortal: apuntar suma al daño|Deadly Aim: aiming adds to damage
+Aiming|Apuntar|Aiming
+AllDamage|todo el daño|all the damage
+Allegiance|Lealtad|Allegiance
+Ammo|Munición|Ammunition
+AnyAttr|Un atributo cualquiera|Any attribute
+AnySkill|Cualquier habilidad|Any skill
+Applied|Aplicado.|Applied.
+ApplyEffect|Aplicar efecto|Apply effect
+ApplyManeuver|Aplicar maniobra|Apply maneuver
+ApplyResult|Aplicar|Apply
+ApplyToTargets|A los blancos marcados|To marked targets
+ArmedAttacker|El atacante va armado|Attacker is armed
+Armor|Armadura|Armor
+ArmorPenalty|Estorbo de la armadura|Armor encumbrance
+ArmorValue|Protección|Protection
+Ask|Pedir|Ask
+AskRoll|Pedir tirada|Ask for a roll
+AspBackground|De tu origen|From your background
+AspOccupation|De tu oficio|From your occupation
+AspHigh|De tu mejor atributo: {n}|From your best attribute: {n}
+AspLow|De tu peor atributo: {n}|From your worst attribute: {n}
+AspRank|Por tu rango|For your rank
+AspNegative|Aspecto negativo, ligado a una virtud que te falta|Negative aspect, tied to a virtue you lack
+Aspect|Aspecto|Aspect
+AspectHelp|Una frase, una persona o una cosa que te define. Pagas Espíritu para usarla a tu favor, y el Narrador te lo paga para usarla en tu contra. Uno al menos debe reflejar una virtud del Camino del Polvo.|A phrase, a person or a thing that defines you. You pay Spirit to use it in your favor, and the Narrator pays you to use it against you. At least one should reflect a Dust Road virtue.
+AspectKind.background|Origen|Background
+AspectKind.occupation|Oficio|Occupation
+AspectKind.trait|Carácter|Trait
+AspectKind.negative|Negativo|Negative
+AspectKind.clan|Clan|Clan
+AspectKind.consequence|Consecuencia|Consequence
+Aspects|Aspectos|Aspects
+AttackWith|{n}|{n}
+Attacks|Todos los ataques|All attacks
+Attr.reflexes|Reflejos|Reflexes
+Attr.strength|Fuerza|Strength
+Attr.wits|Ingenio|Wits
+Attr.toughness|Dureza|Toughness
+Attr.presence|Presencia|Presence
+Attr.knack|Maña|Knack
+Attr.kungfu|Kung Fu|Kung Fu
+AttrText.reflexes|Agilidad, equilibrio y buen pulso|Agility, balance and a steady hand
+AttrText.strength|Músculo, y nada más que músculo|Muscle and nothing but
+AttrText.wits|Cabeza fría, memoria y ojo vivo|Reason, memory and a sharp eye
+AttrText.toughness|Salud, aguante y encajar golpes|Health, stamina and taking a beating
+AttrText.presence|Carácter, don de gentes y temple|Character, charm and nerve
+AttrText.knack|Buena mano con las máquinas|A way with machines
+AttrText.kungfu|Se reparte entre las cuatro habilidades de abajo|Split among the four skills below
+AttrHelp|Reparte {n} entre los siete atributos. Cada pulsación mueve un punto; con Mayús, un dado entero.|Split {n} among the seven attributes. Each press moves a pip; hold Shift for a whole die.
+AttrPlusOne|+1 a un atributo|+1 to one attribute
+AutoDefense|¿Paras este ataque sin tirar? Puedes hacerlo {n} veces por asalto si no haces otra cosa que defenderte.|Stop this attack without rolling? You can do it {n} times a round if you do nothing but defend.
+Automatic|Automática|Automatic
+Average|Media|Average
+Awards|Premios|Awards
+Background|Origen|Background
+BadJoss|Mala Joss: dobles de {n}|Bad Joss: doubles of {n}
+Banked|+{n} de ventaja|+{n} edge
+Bits|bits|bits
+BlockValue|Bloqueo|Block
+Bonus|Bonificación|Bonus
+BonusNext|{n} a tu siguiente ataque.|{n} to your next attack.
+BothBarrels|Los dos cañones: +{n}D al daño|Both barrels: +{n}D damage
+BothBarrelsDice|Dados por los dos cañones|Dice for both barrels
+BrawlAction|Pelea|Brawl
+Breakdown|Desglose|Breakdown
+Build|Construir|Build
+BurnSpirit|Quemar Espíritu|Burn Spirit
+BurnSpiritTip|Cada punto de Espíritu quita 1 al daño|Each point of Spirit takes 1 off the damage
+BurnText|Te queda {n} de Espíritu y el golpe te supera por {rp}. También vale el corrupto.|You have {n} Spirit left and the blow beats you by {rp}. Corrupt Spirit works too.
+BurnStep|{n} de Espíritu: {w}|{n} Spirit: {w}
+ByType|Según el tipo|By type
+CancelHighest|Anular el dado más alto|Cancel the highest die
+CantAct|{n} no puede actuar: {e}.|{n} can't act: {e}.
+Capacity|Capacidad|Capacity
+Carried|En la mano|In hand
+Cat.food|Comida y bebida|Food and drink
+Cat.clothes|Ropa y tabaco|Clothes and tobacco
+Cat.house|Casa|Household
+Cat.leisure|Ocio|Leisure
+Cat.field|Campo|Field gear
+Cat.tools|Herramientas|Tools
+Cat.science|Medicina y ciencia|Medicine and science
+Cat.animals|Animales y pieles|Animals and pelts
+Cat.transport|Transporte y monturas|Transport and tack
+Cat.lodging|Techo y propiedades|Lodging and property
+Cat.ammo|Munición|Ammunition
+ChangePortrait|Cambiar retrato|Change portrait
+ChoosePDF|Elegir PDF|Choose PDF
+ClanHelp|La lealtad a un clan es opcional. Da +5 o +10 a una habilidad y su estilo secreto, que ocupa una de tus formas.|Allegiance to a clan is optional. It gives +5 or +10 to a skill and its secret style, which takes one of your forms.
+CloseAttacks|Ataques cuerpo a cuerpo|Close attacks
+CloseDefense|Defensa cuerpo a cuerpo|Close defense
+Collision|Choque|Collision
+CollisionDamage|Daño del choque: {n}|Collision damage: {n}
+CombatOption|Maniobra|Maneuver
+Compel|Forzar un aspecto|Compel an aspect
+CompelOffer|El Narrador ofrece {n} de Espíritu.|The Narrator offers {n} Spirit.
+CompelText|Ofrece Espíritu a cambio de un problema ligado a uno de sus aspectos. El jugador puede aceptar, negarse o regatear.|Offer Spirit in return for trouble tied to one of their aspects. The player can accept, refuse or haggle.
+CompelTitle|«{n}»|“{n}”
+Components|Componentes|Components
+Conditions|Estados|Conditions
+Consequence|Consecuencia|Consequence
+ConsequenceDone|{n} aguanta en pie, herido dos veces, y gana el aspecto «{x}».|{n} stays up, wounded twice, and gains the aspect “{x}”.
+ConsequenceHint|Me falta un ojo|One-eyed now
+ConsequenceOffer|El Narrador puede cambiar esta herida por una Consecuencia.|The Narrator may trade this wound for a Consequence.
+ConsequenceText|La herida baja a «herido dos veces» y el héroe se queda con un aspecto que la recuerda.|The wound drops to “wounded twice” and the hero keeps an aspect to remember it by.
+CorruptN|({n} corrupto)|({n} corrupt)
+CorruptPerm|Corrupto permanente|Permanent corrupt
+CorruptSpirit|A {n} solo le queda Espíritu corrupto: vale para aspectos negativos y para frenar daño.|{n} only has corrupt Spirit left: it works for negative aspects and to reduce damage.
+CorruptStyle|Este estilo se paga con Espíritu corrupto.|This style is paid for with corrupt Spirit.
+CorruptTemp|Corrupto temporal|Temporary corrupt
+Counter|Puedes contraatacar.|You may counterattack.
+CounterAlly|El golpe se lo lleva el aliado más cercano del atacante, sin defensa.|The blow lands on the attacker's nearest ally, with no defense.
+CounterOwn|El atacante se golpea con su propia arma: tira su daño contra él.|The attacker is hit by their own weapon: roll its damage against them.
+Cov.none|Sin cobertura|No cover
+Cov.quarter|Un cuarto|Quarter
+Cov.half|Media|Half
+Cov.three|Tres cuartos|Three quarters
+Cov.full|Total|Full
+Cover|Cobertura|Cover
+CreateHero|Crear héroe|Create hero
+Crew|Tripulación|Crew
+CrewHint|Selecciona una ficha en la escena o arrastra un personaje a esta hoja.|Select a token on the scene or drag a character onto this sheet.
+CrewMin|Dotación mínima|Minimum crew
+CrewShort|Faltan {n} tripulantes para manejarlo.|{n} more crew needed to operate it.
+Damage|Daño|Damage
+DamageOf|Daño: {n}|Damage: {n}
+DealRefused|{a} rechaza el trato.|{a} turns the deal down.
+DealTaken|{a} acepta y gana {n} de Espíritu.|{a} accepts and gains {n} Spirit.
+Defend|Defenderse|Defend
+DefendAuto|Parar sin tirar|Stop it, no roll
+DefendWith|Con qué|With what
+Defense|Defensa|Defense
+DefenseText|Vale contra los ataques de este tipo hasta que acabe el asalto.|Stands against attacks of this kind until the round ends.
+Delete|Borrar|Delete
+DeleteAsk|¿Borrar «{n}»?|Delete “{n}”?
+Design|Diseñar|Design
+Destiny|Destino|Destiny
+DestinyN|{n} de Destino|{n} Destiny
+DestinyUsed|Punto de Destino: dados propios al doble.|Destiny Point: own dice doubled.
+Detail|Detalle|Detail
+DetailHint|A qué, a quién o cuáles|What, whom or which ones
+Devices|Ingenios|Devices
+Dice|Dados|Dice
+DiceToInitiative|Dados del arma que pasan a la iniciativa|Weapon dice moved to initiative
+DiesText|{n} saca {r} y no llega a {m}: muere.|{n} rolls {r}, short of {m}, and dies.
+Dif.veryEasy|Muy fácil|Very Easy
+Dif.easy|Fácil|Easy
+Dif.moderate|Moderada|Moderate
+Dif.difficult|Difícil|Difficult
+Dif.veryDifficult|Muy difícil|Very Difficult
+Dif.heroic|Heroica|Heroic
+Difficulty|Dificultad|Difficulty
+Do.defend|Defenderse|Defend
+Do.soak|Encajar|Take the hit
+Do.initiative|Iniciativa|Initiative
+Do.duel|Duelo|Duel
+Do.move|Moverse|Move
+Do.fall|Caer|Fall
+Do.rest|Resuello|Catch breath
+Do.heal|Sanar|Heal
+Do.medic|Curar|Treat
+DoTip.defend|Esquiva, para o usa un estilo. Tu tirada es la dificultad de todos los ataques de ese tipo este asalto|Dodge, parry or use a style. Your roll is the difficulty for all such attacks this round
+DoTip.soak|Tira Dureza, con armadura y estilos|Roll Toughness, with armor and styles
+DoTip.initiative|Ingenio, con lo que sumen estilos, armas y ventajas|Wits, plus whatever styles, weapons and Edges add
+DoTip.duel|Reta a los blancos marcados: miradas y luego desenfundar|Call out the marked targets: stare down, then draw
+DoTip.move|Correr, nadar o trepar según el terreno|Run, swim or climb across the terrain
+DoTip.fall|Daño por los metros caídos|Damage by meters fallen
+DoTip.rest|Un minuto de descanso borra los aturdimientos|A minute's rest clears stuns
+DoTip.heal|Curación natural, con Dureza|Natural healing, with Toughness
+DoTip.medic|Trata con Medicina al blanco marcado|Treat the marked target with Medicine
+DodgeAction|Esquivar|Dodge
+DodgeValue|Esquiva|Dodge
+Dollars|dólares|dollars
+DrainText|Pierde {n} de Espíritu|Loses {n} Spirit
+Draw|Desenfundar|Draw
+Drive|Conducir: {n}|Driving: {n}
+DriveIt|Conducir|Drive
+Duel.mirada|Miradas, asalto {n}|Stare-down, round {n}
+Duel.decide|Alguien ha pestañeado|Somebody blinked
+Duel.saca|¡Manos a las armas!|Hands to iron!
+Duel.fin|Dispara el más rápido|Fastest shoots first
+DuelEdge|Ventaja del duelo|Duel edge
+DuelNeeds|Selecciona tu ficha y marca al rival como blanco.|Select your token and target your rival.
+DuelTitle|Duelo|Duel
+DustRoad|Virtudes del Camino del Polvo|Dust Road virtues
+EarlierTries|Intentos anteriores|Earlier tries
+Edge|Ventaja|Edge
+EdgeHelp|Son opcionales. Las ventajas cuestan dados de habilidad y los defectos los dan; cuatro dados de defectos valen un dado de atributo.|These are optional. Edges cost Skill dice and Flaws grant them; four Flaw dice buy one Attribute die.
+Edges|Ventajas|Edges
+EdgesFlaws|Ventajas y defectos|Edges and Flaws
+Edit|Editar|Edit
+Effect.stunned|Aturdido|Stunned
+Effect.prone|Derribado|Prone
+Effect.held|Sujeto|Held
+Effect.blinded|Ciego|Blinded
+Effect.paralyzed|Paralizado|Paralyzed
+Effect.sealed|Espíritu sellado|Spirit sealed
+Effect.mute|Mudo|Mute
+Effect.numb|Entumecido|Numb
+Effect.raging|Furioso|Raging
+Effect.feverish|Febril|Feverish
+Effect.dizzy|Mareado|Dizzy
+Effect.burning|Ardiendo|Burning
+Effect.hidden|Oculto|Hidden
+Effect.covered|A cubierto|In cover
+Effect.unconscious|Inconsciente|Unconscious
+Effect.mortal|Herido de muerte|Mortally wounded
+Effect.dead|Muerto|Dead
+Empty|{n} está sin munición.|{n} is out of ammunition.
+EndAdventure|Fin de la aventura|End of the adventure
+EndAdventureText|El Espíritu temporal que pase del permanente se convierte en experiencia, y el resto vuelve a su máximo.|Temporary Spirit above the permanent rating becomes experience, and the rest returns to its maximum.
+ExactNumber|Un número exacto|An exact number
+ExplosiveNoDamage|El manual no da el daño de este explosivo. Escríbelo en su ficha.|The book gives no damage for this explosive. Write it on its sheet.
+ExtraModifier|Otro modificador|Other modifier
+Fail.slip1|Traspié|Slight slip
+Fail.slip2|Resbalón|Slip
+Fail.fall|Caída|Fall
+Fail.minor|Revolcón|Minor tumble
+Fail.crash|Batacazo|Tumble
+Fail.major|Batacazo tremendo|Major tumble
+FailText.slip1|Completas el movimiento, pero −1D a todo lo que quede de asalto.|You finish the move, but at −1D to everything for the rest of the round.
+FailText.slip2|Avanzas la mitad. −2D a todo este asalto y −1D el siguiente.|You make half the move. −2D to everything this round and −1D the next.
+FailText.fall|Caes de rodillas a medio camino. Sin acciones este asalto y −2D el siguiente.|You drop to your knees halfway. No actions this round and −2D the next.
+FailText.minor|Caes al primer cuarto. Sin acciones este asalto ni el siguiente, y daño de choque −3D.|You go down a quarter of the way in. No actions this round or the next, and collision damage −3D.
+FailText.crash|Ruedas contra algo: daño de choque.|You tumble into something: collision damage.
+FailText.major|Caes de la peor manera: daño de choque +2D.|You land the worst way: collision damage +2D.
+Failure|Fallo|Failure
+Fall|Caída|Fall
+FallNothing|Llega al suelo sin un rasguño.|Lands without a scratch.
+Falloff|Pérdida por distancia|Loss over distance
+FalloffLabel|Pierde daño con la distancia|Loses damage over distance
+Fatigue|cansancio|fatigue
+FilledHammers|Martillos rellenos: otro Dado Salvaje|Filled hammers: another Wild Die
+FilterStyles|Buscar un estilo|Find a style
+FinishAnyway|Aún falta esto. ¿Quieres terminar así, con permiso del Narrador?|This is still missing. Finish anyway, with the Narrator's leave?
+FinishN|Terminar ({n} por resolver)|Finish ({n} to settle)
+Fix.AspectsLeft|Faltan aspectos.|Some aspects are missing.
+Fix.AttrLeft|Te quedan {n} por repartir.|{n} left to assign.
+Fix.TooManyAttr|Te pasas por {n}.|Over by {n}.
+Fix.AttrMax|Ningún atributo puede pasar de {n}D.|No attribute can go above {n}D.
+Fix.KungFuLeft|Las cuatro habilidades de kung fu deben sumar lo mismo que el atributo: diferencia de {n}.|The four kung fu skills must add up to the attribute: off by {n}.
+Fix.MilitaryOne|Elige Conducir o Montar, no las dos.|Pick Driving or Riding, not both.
+Fix.NameLeft|Falta el nombre.|A name is missing.
+Fix.NegativeLeft|Falta el aspecto negativo.|The negative aspect is missing.
+Fix.PickAttrBonus|Elige el atributo que mejora.|Pick the attribute that improves.
+Fix.PickBackground|Elige un origen.|Pick a background.
+Fix.PickOccupation|Elige un oficio.|Pick an occupation.
+Fix.PipsLeft|Puntos por colocar: {n}.|Pips to place: {n}.
+Fix.SkillLeft|Te quedan {n} de habilidades.|{n} of skills left.
+Fix.TooManySkill|Te pasas por {n}.|Over by {n}.
+Fix.SkillMax|En una habilidad caben {n}D como mucho.|A skill holds {n}D at most.
+Fix.StylesLeft|Estilos por elegir: {n}.|Styles to choose: {n}.
+Flaw|Defecto|Flaw
+FlawToAttr|Dados de atributo a cambio de cuatro de defectos|Attribute dice for four Flaw dice each
+Flaws|Defectos|Flaws
+FlowingHalf|La Montaña Fluyente aún recibe {n} del daño, sin efectos secundarios.|The Flowing Mountain still takes {n} of the damage, with no secondary effects.
+FlowingHit|Los efectos secundarios se anulan.|Secondary effects are cancelled.
+For|Por|For
+FreeActions|Acciones gratis: {n}.|Free actions: {n}.
+FromCompendium|Del compendio|From compendium
+FullAmmo|{n} está llena.|{n} is full.
+GMOnly|Eso es cosa del Narrador.|That's the Narrator's business.
+GadgetsN|Ingenios de la Agencia: {n}|Agency gadgets: {n}
+Gen.adventure|Aventura|Adventure
+Gen.settlement|Poblado|Settlement
+Gen.encounter|Encuentro|Encounter
+Gen.name|Nombre de lugar|Place name
+Gen.fortune|Favores de la Fortuna|Fortune's favors
+Give|Dar|Give
+GoShopping|Ir de compras|Go shopping
+GoodJoss|Buena Joss: dobles de {n}|Good Joss: doubles of {n}
+Guillotine|La cesta se cierra|The basket closes
+HalfDamage|Para dejar sin sentido: la herida cuenta la mitad.|To knock out: the wound counts half.
+Hazard|Peligro|Hazard
+Hazards|Peligros|Hazards
+HealingRoll|Tirada de curación {n}|Healing roll {n}
+HeroReady|Un héroe se echa al camino|A hero takes the road
+HeroReadyText|{n}, {r}, con {e} de Espíritu.|{n}, {r}, with {e} Spirit.
+HiddenGoal|Lo que busca de verdad|The true goal
+HideDifficulty|Ocultar la dificultad|Hide the difficulty
+HitBy|Acierta por {n}|Hits by {n}
+HoldsOn|{n} saca {r} y pasa de {m}: aguanta otro asalto.|{n} rolls {r} against {m} and holds on another round.
+HowLearn|Cómo lo aprende|How it is learned
+HowMany|Cuántos|How many
+Import|Importar|Import
+ImportArt|Ilustraciones: retratos y fichas|Illustrations: portraits and tokens
+ImportGM|Páginas del Narrador, solo para él|Narrator pages, for them only
+ImportHint|Saca de tu PDF las ilustraciones y, si quieres, las páginas como diarios. Todo se queda en tu servidor.|Takes the illustrations and, if you want, the pages as journals from your PDF. Everything stays on your server.
+ImportManual|Usar el arte del manual|Use the rulebook's art
+ImportNoUpload|No se pudo guardar {f}. ¿Tienes permiso para subir archivos?|Could not save {f}. Are you allowed to upload files?
+ImportOpening|Abriendo el manual…|Opening the rulebook…
+ImportPlates|Sacando ilustraciones…|Taking out illustrations…
+ImportPlayers|Páginas de reglas y ambientación, para todos|Rules and setting pages, for everyone
+ImportText|Elige tu PDF de Far West. Las imágenes se extraen en este navegador y se guardan en tu servidor: no se envía nada fuera.|Choose your Far West PDF. Images are extracted in this browser and stored on your server: nothing is sent elsewhere.
+ImportWrong|{f} tiene {b} páginas y el manual esperado, {a}.|{f} has {b} pages; the expected rulebook has {a}.
+Imported|Manual importado. Las ilustraciones están en la carpeta {c}.|Rulebook imported. The illustrations are in the {c} folder.
+Improve|Mejorar|Improve
+ImproveAsk|{n}: de {a} a {b} por {c} de experiencia.|{n}: from {a} to {b} for {c} experience.
+ImproveDone|{n} sube a {b}.|{n} goes up to {b}.
+ImproveHelp|Tienes {n} de experiencia. Pulsa el coste junto a cada rasgo para subirlo un punto.|You have {n} experience. Press the cost beside each trait to raise it one pip.
+ImproveN|Mejorar ({n} PX)|Improve ({n} XP)
+Improvise|Improvisar|Improvise
+Improvised|Improvisada|Improvised
+InPlay|En la mesa|At the table
+InUse|En uso|In use
+Initiative|Iniciativa|Initiative
+InitiativeRound|Iniciativa, asalto {n}|Initiative, round {n}
+InjuryPenalty|Heridas y cansancio|Wounds and fatigue
+InterestN|Afición {n}|Interest {n}
+IntimidatingDefense|Tu defensa intimida: Intimidar contra su Voluntad.|Your defense intimidates: Intimidation against their Willpower.
+KeepStaring|Aguantar la mirada|Keep staring
+Kind|Clase|Kind
+KindCritter|Animal|Critter
+KindPerson|Persona|Person
+KungFuSplit|Reparte tu Kung Fu: {n}|Split your Kung Fu: {n}
+KungFuTitle|Kung fu|Kung fu
+LairWhere|La guarida está en|The lair is in
+LearnFree|Gratis, de los del principio (tiene {n})|Free, one of the starting forms (has {n})
+LearnHelp|Con manual, se practica {n} días y se fija con una tirada tras usarlo con éxito.|From a manual, practice takes {n} days and a roll settles it after a successful use.
+LearnManual|De un manual: {d}, {n} de Espíritu|From a manual: {d}, {n} Spirit
+LearnPaid|Sin tirada, pagando {n} de Espíritu|No roll, paying {n} Spirit
+LearnStyle|Aprender {n}|Learn {n}
+LearnStyles|Aprender estilos|Learn styles
+LearnTeacher|Con un maestro: {d}, {n} de Espíritu|With a teacher: {d}, {n} Spirit
+Learned|Aprendido.|Learned.
+LeavesAuto|se tirará para amortiguar la caída.|will be rolled to soften the fall.
+LeftForDefense|Quedan {n}D para la defensa.|{n}D left for defense.
+Legend|Leyenda|Legend
+Legendary|Legendaria|Legendary
+Less|Menos|Less
+LoadActions|Acciones para recargar|Actions to reload
+Loaded|Cargadas|Loaded
+Loc.none|Donde caiga|Wherever it lands
+Loc.head|Cabeza|Head
+Loc.heart|Corazón|Heart
+Loc.chest|Torso|Chest or abdomen
+Loc.arm|Brazo|Arm
+Loc.leg|Pierna|Leg
+Loc.hand|Mano o pie|Hand or foot
+Location|Dónde apuntas|Aim at
+LoserChooses|{n} decide si aguanta otra mirada o desenfunda.|{n} decides whether to keep staring or draw.
+Maneuver|Maniobra|Maneuver
+ManeuverShort|Manejo|Handling
+ManeuverText.disarm|Tira el daño: quien se defiende debe superarlo con Fuerza o Levantar, o suelta el arma.|Roll damage: the defender must beat it with Strength or Lifting, or drops the weapon.
+ManeuverText.knockdown|Al suelo: −2D a su próxima tirada de Reflejos y una acción para levantarse.|Down: −2D to their next Reflexes roll and an action to stand.
+ManeuverText.push|Trastabilla: −2D a su próxima tirada de Reflejos.|Off balance: −2D to their next Reflexes roll.
+ManeuverText.entangle|Enredado: solo puede intentar soltarse.|Entangled: all they can do is try to break free.
+Maneuverability|Maniobrabilidad|Maneuverability
+ManualTry|Sin maestro, intento {n}|No teacher, try {n}
+MarkTip|Pulsa para añadir; con Mayús, quitar|Press to add; Shift to remove
+MasterN|obra maestra +{n}D|masterwork +{n}D
+Masterwork|Obra maestra (dados)|Masterwork (dice)
+Med.ground|Tierra|Ground
+Med.air|Aire|Air
+Med.water|Agua|Water
+MedicalHealing|Curación médica|Medical healing
+Medium|Medio|Medium
+MeleeAttacks|Armas cuerpo a cuerpo|Melee weapons
+Meters|Metros|Meters
+MissBy|Falla por {n}|Misses by {n}
+MissedBy|por {n}|by {n}
+Modifiers|Modificadores|Modifiers
+More|Más|More
+Move|Moverse|Move
+MoveFree|Avanza hasta {n} m.|Moves up to {n} m.
+MoveLabel|Movimiento|Move
+MoveMode|Cómo|How
+MoveNow|Movimiento actual: {n} m.|Current Move: {n} m.
+Movement|Movimiento|Movement
+MultiAction|{n} acciones|{n} actions
+Muscle|Suma la Fuerza|Adds Strength
+Name|Nombre|Name
+NaturalHealing|Curación natural|Natural healing
+NaturalText|Días de reposo antes de tirar: {n}. Con 4 o menos empeora; con 7 o más, mejora un nivel.|Days of rest before rolling: {n}. On 4 or less it gets worse; on 7 or more, one level better.
+NeedGM|Hace falta un Narrador conectado.|A Narrator must be connected.
+Needles|{n} agujas|{n} needles
+NewAdventure|Llenar el Espíritu|Refill Spirit
+NewAdventureText|El Espíritu temporal de cada héroe sube hasta su permanente.|Each hero's temporary Spirit goes up to their permanent rating.
+NewGear|Nuevo objeto|New item
+NewItem|{n} sin nombre|Unnamed {n}
+NewSpec|Nueva especialidad|New specialization
+NewSpecText|El primer punto cuesta la mitad de los dados de la habilidad.|The first pip costs half the skill's dice.
+NewWeapon|Nueva arma|New weapon
+NextRank|Suma {d} de los {n} dados del siguiente rango.|Has {d} of the {n} dice for the next rank.
+NoAspects|No hay aspectos que usar.|There are no aspects to use.
+NoChange|Sigue igual.|No change.
+NoDamage|Sin daño|No damage
+NoDice|Sin dados|No dice
+NoDiceLeft|A {n} no le quedan dados para esta tirada.|{n} has no dice left for this roll.
+NoDifficulty|Sin dificultad|No difficulty
+NoEffect|Sin efecto|No effect
+NoFormsLeft|Ya tienes todas tus formas. Quita una antes.|You have all your forms. Remove one first.
+NoHeroes|Aún no hay héroes en este mundo.|There are no heroes in this world yet.
+NoKungFuSkill|Sin dados en {n} no se puede usar.|It can't be used with no dice in {n}.
+NoPilot|{n} no lleva a nadie a los mandos.|{n} has nobody at the controls.
+NoPrereq|Sin requisitos.|No prerequisites.
+NoSpare|No queda munición de reserva para {n}.|No spare ammunition for {n}.
+NoSpirit|A {n} no le queda Espíritu para eso.|{n} doesn't have the Spirit for that.
+NoSpiritKungFu|Sin Espíritu permanente no se puede usar kung fu.|Kung fu can't be used with no permanent Spirit.
+NoStyle|Sin estilo|No style
+NoStyles|Todavía no conoce ningún estilo.|Knows no styles yet.
+NotEnoughPermanent|Hacen falta {n} de Espíritu permanente.|It takes {n} permanent Spirit.
+NotEnoughXP|Cuesta {n} de experiencia y tienes {x}.|It costs {n} experience and you have {x}.
+NotFound|{a} no tiene «{n}».|{a} doesn't have “{n}”.
+Notable|Lo que mejor se le da|What they do best
+Notes|Notas|Notes
+NothingToHeal|{n} no tiene heridas que curar así.|{n} has no wounds to heal this way.
+NowOpposed|Acierta. Ahora, {n} contra su defensa.|It lands. Now, {n} against their resistance.
+Number|Número|Number
+Occupation|Oficio|Occupation
+Offer|Ofrecer|Offer
+OnTargets|A los blancos marcados: {n}.|To the marked targets: {n}.
+OncePerDay|Una vez al día.|Once per day.
+OneAttrPerAdventure|Por norma, un solo atributo y un solo punto por aventura.|As a rule, only one attribute and one pip per adventure.
+OnlyIf|solo si…|only if…
+Open|Abrir|Open
+OpenMySheet|Abrir mi hoja|Open my sheet
+OpposeWith|Oponer {n}|Oppose with {n}
+OpposedBy|contra {n}|against {n}
+OpposedResult|{n} saca {v}.|{n} gets {v}.
+Option.none|Ataque normal|Plain attack
+Option.fullAuto|Fuego automático|Full auto
+Option.sweepRanged|Barrido de disparos|Ranged sweep
+Option.allOut|Ataque a fondo|All-out attack
+Option.grab|Agarrar|Grab
+Option.lunge|Estocada|Lunge
+Option.knockdown|Derribar o zancadillear|Knockdown or trip
+Option.push|Empujar|Push
+Option.sweepClose|Barrido|Close sweep
+Option.tackle|Placar|Tackle
+Option.disarm|Desarmar|Disarm
+Option.entangle|Enredar|Entangle
+Option.knockout|Dejar sin sentido|Knock out
+Option.called|A algo de 10 a 50 cm|Something 10–50 cm wide
+Option.calledSmall|A algo de 1 a 10 cm|Something 1–10 cm wide
+Option.calledTiny|A algo de menos de 1 cm|Something under 1 cm wide
+Ornery|Fiereza|Ornery
+OtherPenalty|Otra penalización (dados)|Other penalty (dice)
+OutOfRange|El blanco está a {n} m y el arma llega a {m}.|The target is {n} m away and the weapon reaches {m}.
+OverN|({n} de más: al final será experiencia)|({n} over: it becomes experience at the end)
+OwnDamage|O un daño a tu gusto|Or damage of your own
+Page|Página {n}|Page {n}
+PageShort|p. {n}|p. {n}
+Panel|Mesa del Narrador|Narrator's table
+ParalyzeText|Paralizado {n} asaltos más de lo normal|Paralyzed {n} rounds longer than usual
+ParryAction|Parar con {n}|Parry with {n}
+Passengers|Pasajeros|Passengers
+PassengersSuffer|La gente de a bordo sufre {n} del daño.|Those aboard suffer {n} of the damage.
+PayLearn|Pagar {n} y aprender|Pay {n} and learn
+PenaltyAll|{n} a todo|{n} to everything
+PenaltyDice|Estorbo (dados)|Penalty (dice)
+PenaltyFixed|Estorbo fijo|Flat penalty
+PenaltyFrom|Defensa de {n}|{n}'s defense
+PenaltyNext|El atacante resta {n} a su siguiente ataque.|The attacker takes −{n} on the next attack.
+PerShell|(cada cartucho vale {n})|(each shell is {n})
+Pin|Tener a mano|Keep at hand
+Pips|Puntos|Pips
+PointsOfInterest|Lugares de interés|Points of interest
+Post.pilot|A los mandos|At the controls
+Post.gunner|Artillero|Gunner
+Post.passenger|Pasajero|Passenger
+Preparing|Se toma su tiempo|Taking time
+Prereq|Requisitos|Prerequisites
+Price|Precio ($)|Price ($)
+Promote|Ascender a {r}|Promote to {r}
+Quality.minimal|Por los pelos|Minimal success
+Quality.solid|Éxito claro|Solid success
+Quality.good|Buen éxito|Good success
+Quality.superior|Gran éxito|Superior success
+Quality.spectacular|Éxito espectacular|Spectacular success
+Quality.incredible|Éxito increíble|Incredible success
+Quantity|Cantidad|Quantity
+QuickDraw|Desenfundar rápido|Quickdraw
+QuickDrawText|Pasa hasta {n}D de tu arma a la iniciativa: los perderás al disparar. Ventaja de las miradas: +{b}.|Move up to {n}D from your weapon to initiative: you lose them when shooting. Edge from the stare-down: +{b}.
+Radius|Radio (m)|Radius (m)
+Ram|Embestir|Ram
+Range|Distancia|Range
+RangeAt|Distancia: {n} m|Range: {n} m
+RangeBands|Alcances (m)|Ranges (m)
+RangePoint|Quemarropa|Point blank
+RangeShort|Corta|Short
+RangeMedium|Media|Medium
+RangeLong|Larga|Long
+RangedAttacks|Ataques a distancia|Ranged attacks
+Rank.novice|Novato|Novice
+Rank.initiate|Iniciado|Initiate
+Rank.master|Maestro|Master
+Rank.legend|Leyenda|Legend
+RankText.novice|Un comienzo humilde: 18D de atributos, 7D de habilidades, 1 forma|Humble beginnings: 18D attributes, 7D skills, 1 form
+RankText.initiate|Lo habitual: 23D, 15D y 3 formas|The usual: 23D, 15D and 3 forms
+RankText.master|De los que cambian el mundo: 28D, 30D y 5 formas|Those who shape the world: 28D, 30D and 5 forms
+RankText.legend|Un puñado en toda la historia: 33D, 45D y 7 formas|A handful in all history: 33D, 45D and 7 forms
+RankLabel|Rango|Rank
+RankReady|Listo para subir de rango|Ready to rank up
+RankReadyText|{n} suma {d} dados: puede llegar a {r}.|{n} has {d} dice in total and may become {r}.
+RankUp|Nuevo rango|New rank
+RankUpText|{n} es ahora {r}. Espíritu permanente: de {a} a {b}.|{n} is now {r}. Permanent Spirit: from {a} to {b}.
+Reach|Alcance (m)|Reach (m)
+ReachM|{n} m|{n} m
+ReadyFor|listo para {r}|ready for {r}
+Reason|Motivo|Reason
+Recalculate|Recalcular Espíritu|Recalculate Spirit
+RefundSpirit|Devolver el Espíritu|Refund the Spirit
+RefuseDeal|Me niego|No deal
+Reload|Recargar|Reload
+Repair|Reparar|Repair
+Replaced|{b} sustituye a {a}.|{b} replaces {a}.
+ReqClan|Es el estilo secreto de otro clan.|It is another clan's secret style.
+ReqRank|Pide rango {n}.|Requires rank {n}.
+ReqSkill|No tiene dados en {n}.|Has no dice in {n}.
+ReqStyle|Le falta el estilo previo.|Lacks the prerequisite style.
+ResistToughness|Resistir con Dureza|Resist with Toughness
+ResistWillpower|Resistir con Voluntad|Resist with Willpower
+RestDone|Recupera el aliento: fuera aturdimientos.|Catches their breath: stuns cleared.
+RestMinute|Un minuto de respiro|A minute's rest
+RestMinuteText|Se borran los aturdimientos y el cansancio de todos los héroes.|Clears stuns and fatigue from every hero.
+Resting|Reposo|Resting
+ResultBonus|Puntos de Resultado del ataque|Attack Result Points
+ResultPoints|{n} Puntos de Resultado|{n} Result Points
+ResultPointsShort|Puntos de Resultado|Result Points
+ReviewStyles|Con el rango se abren estilos nuevos.|New styles open up at this rank.
+RideOut|Al camino|Ride out
+Righteous|Justo: todas las virtudes (+1 al multiplicador)|Righteous: all the virtues (+1 multiplier)
+RivalStyle|Estilo del rival|Rival's style
+Roll|Tirar|Roll
+RollDamage|Tirar daño|Roll damage
+RollInstead|Prefiero tirar|I'd rather roll
+RollIt|Que decidan los dados|Let the dice decide
+RolledDice|Dados: {a} y {b}.|Dice: {a} and {b}.
+Rounds|{v} de {m}|{v} of {m}
+Saddlebags|Alforjas|Saddlebags
+Scale|Escala|Scale
+Scene|Escena|Scene
+SceneAspects|Aspectos de la escena|Scene aspects
+SceneHint|Un saloon lleno de humo|A smoke-filled saloon
+Sections|Secciones|Sections
+SelectActor|Selecciona la ficha de tu personaje.|Select your character's token.
+SelectPatient|Marca como blanco a quien quieras curar.|Target whoever you want to treat.
+SelectTargets|Marca antes uno o más blancos.|Target one or more tokens first.
+Set.critical|Un 1 en el Dado Salvaje|A 1 on the Wild Die
+Set.criticalHint|Qué pasa con el fallo crítico (página 127).|What a critical failure does (page 127).
+Set.critical_cancel|Anula el dado más alto|Cancels the highest die
+Set.critical_complicate|Trae una complicación|Brings a complication
+Set.critical_ask|Lo decide el Narrador en cada tirada|The Narrator decides each time
+Set.joss|Joss|Joss
+Set.jossHint|Los dobles traen buena o mala suerte aparte del resultado (página 128).|Doubles bring good or bad luck apart from the result (page 128).
+Set.maxSpirit|Espíritu por tirada|Spirit per roll
+Set.maxSpiritHint|Cuántos puntos se pueden gastar en Dados Salvajes en una misma tirada.|How many points can be spent on Wild Dice in a single roll.
+Set.initiative|Iniciativa|Initiative
+Set.initiativeHint|El manual la tira en cada asalto.|The book rolls it every round.
+Set.initiative_round|En cada asalto|Every round
+Set.initiative_once|Una vez por combate|Once per fight
+Set.initiative_manual|La tira cada cual a mano|Everyone rolls by hand
+Set.groupInitiative|Iniciativa de grupo sin rango|Group initiative for the unranked
+Set.groupInitiativeHint|Los personajes sin rango iguales comparten una tirada.|Identical unranked characters share one roll.
+Set.staticDefense|Defensa fija de los sin rango|Static defense of the unranked
+Set.staticDefenseHint|Su Esquiva o Bloqueo es la dificultad para acertarles.|Their Dodge or Block is the difficulty to hit them.
+Set.staticDefense_literal|Tal como dice el manual|As the book says
+Set.staticDefense_higher|La mayor entre esa y la del arma o la distancia|The higher of that and the weapon's or range's
+Set.bonusDamage|Puntería que duele|Accurate shots hurt
+Set.bonusDamageHint|Suma al daño un quinto de los Puntos de Resultado del ataque.|Adds a fifth of the attack's Result Points to damage.
+Set.automate|Automatizar los asaltos|Automate rounds
+Set.automateHint|Tira por los heridos de muerte al empezar el asalto y marca a los vencidos.|Rolls for the mortally wounded at the start of each round and marks the defeated.
+Set.trackAmmo|Contar las balas|Count bullets
+Set.trackAmmoHint|Cada disparo gasta munición.|Each shot spends ammunition.
+Set.trackSpare|Contar la munición de reserva|Count spare ammunition
+Set.trackSpareHint|Recargar la gasta de la reserva del arma.|Reloading spends it from the weapon's reserve.
+Set.allPacks|Ver los compendios en los dos idiomas|Show compendia in both languages
+Set.allPacksHint|Si no, solo aparecen los de tu idioma.|Otherwise only those in your language appear.
+Settle|Fijar|Settle it
+SheetBastard|Far West: sin rango|Far West: unranked
+SheetHero|Far West: héroe|Far West: hero
+SheetItem|Far West: objeto|Far West: item
+SheetVehicle|Far West: vehículo|Far West: vehicle
+Shoot|Disparar|Shoot
+Sight.clear|Buena|Clear
+Sight.lightSmoke|Humo o niebla ligera|Light smoke or fog
+Sight.thickSmoke|Humo o niebla espesa|Thick smoke or fog
+Sight.veryThick|Humo muy espeso|Very thick smoke
+Sight.poorLight|Poca luz|Poor light
+Sight.moonlit|Luz de luna|Moonlit night
+Sight.darkness|Oscuridad|Complete darkness
+Situation|Situación|Situation
+Skill.athletics|Atletismo|Athletics
+Skill.contortion|Contorsionismo|Contortion
+Skill.dodge|Esquivar|Dodge
+Skill.gunplay|Armas de fuego|Gunplay
+Skill.melee|Armas blancas|Melee Combat
+Skill.riding|Montar|Riding
+Skill.sleight|Juego de manos|Sleight of Hand
+Skill.stealth|Sigilo|Stealth
+Skill.throwing|Arrojar|Throwing
+Skill.brawling|Pelea|Brawling
+Skill.climbing|Trepar|Climbing
+Skill.jumping|Saltar|Jumping
+Skill.lifting|Levantar|Lifting
+Skill.running|Correr|Running
+Skill.swimming|Nadar|Swimming
+Skill.artist|Arte|Artist
+Skill.bureaucracy|Burocracia|Bureaucracy
+Skill.business|Negocios|Business
+Skill.gambling|Juego|Gambling
+Skill.hide|Ocultar|Hide
+Skill.investigation|Investigación|Investigation
+Skill.medicine|Medicina|Medicine
+Skill.navigation|Orientación|Navigation
+Skill.scholar|Erudición|Scholar
+Skill.search|Buscar|Search
+Skill.streetwise|Callejeo|Streetwise
+Skill.survival|Supervivencia|Survival
+Skill.tracking|Rastrear|Tracking
+Skill.resistance|Resistencia|Resistance
+Skill.stamina|Aguante|Stamina
+Skill.animals|Trato animal|Animal Handling
+Skill.bargain|Regatear|Bargain
+Skill.charm|Encanto|Charm
+Skill.command|Mando|Command
+Skill.con|Timar|Con
+Skill.disguise|Disfraz|Disguise
+Skill.intimidation|Intimidar|Intimidation
+Skill.persuasion|Persuasión|Persuasion
+Skill.willpower|Voluntad|Willpower
+Skill.artillery|Artillería|Artillery
+Skill.cog|Engranajes|Cog Science
+Skill.craft|Artesanía|Craft
+Skill.demolitions|Demoliciones|Demolitions
+Skill.driving|Conducir|Driving
+Skill.lockpicking|Cerraduras|Lockpicking
+Skill.repair|Reparar|Repair
+Skill.traps|Trampas|Traps
+Skill.external|Externo|External
+Skill.gateways|Portales|Gateways
+Skill.internal|Interno|Internal
+Skill.lightness|Ligereza|Lightness
+SkillHelp|Cada habilidad parte de su atributo. Suma hasta {n}D en cada una; con Mayús mueves un dado entero.|Each skill starts at its attribute. Add up to {n}D to each; hold Shift to move a whole die.
+SkillLabel|Habilidad|Skill
+Skills|Habilidades|Skills
+Fight|Pelea|Fight
+SkillsPlusThree|Tres puntos entre estas habilidades|Three pips among these skills
+SkillsPlusTwo|+1 a dos habilidades, o +2 a una|+1 to two skills, or +2 to one
+SlideBack|Dejarse llevar hacia atrás|Slide back
+SoakLine|{l}: {v}|{l}: {v}
+SoakValue|Aguante|Soak
+Spare|Reserva|Spare
+SpecHelp|Un dado de habilidad compra tres de especialidad, que solo valen en su terreno.|One Skill die buys three Specialization dice, good only within their field.
+Specs|Especialidades|Specializations
+Speed.cautious|Con cuidado|Cautious
+Speed.cruise|Al paso|Cruise
+Speed.high|A la carrera|High speed
+Speed.allOut|Como alma que lleva el diablo|All-out
+SpeedLabel|Velocidad|Speed
+SpiritAdj|Ajuste del Espíritu|Spirit adjustment
+SpiritBack|El Espíritu vuelve.|The Spirit comes back.
+SpiritBase|Espíritu de partida|Starting Spirit
+SpiritBurned|Quema {n} de Espíritu.|Burns {n} Spirit.
+SpiritCost|Coste en Espíritu|Spirit cost
+SpiritLabel|Espíritu|Spirit
+SpiritLeft|Espíritu: {n}|Spirit: {n}
+SpiritN|{n} de Espíritu|{n} Spirit
+SpiritNow|Espíritu permanente: {n}.|Permanent Spirit: {n}.
+SpiritOf|de Espíritu, con {n} de permanente|Spirit, out of {n} permanent
+SpiritOffer|Espíritu que ofreces|Spirit on offer
+SpiritPaid|Espíritu pagado|Spirit paid
+SpiritResult|Espíritu permanente: {n}, con multiplicador ×{m}.|Permanent Spirit: {n}, with a ×{m} multiplier.
+SpiritSealed|Tiene el Espíritu sellado: no puede gastarlo.|Their Spirit is sealed: it can't be spent.
+SpiritToBurn|Espíritu que quemas|Spirit to burn
+SpiritToGive|Espíritu que das|Spirit to give
+SplitActions|Dados en acciones gratis|Dice into free actions
+SplitAttack|De {n}D, al ataque|Of {n}D, into the attack
+SplitDamage|De {n}D, al daño|Of {n}D, into damage
+SplitDefense|De {n}D, a la defensa|Of {n}D, into defense
+SplitRival|Dados que quitas al rival|Dice taken from the rival
+Spread|Dispersión|Spread
+Stabilized|{n} deja de desangrarse.|{n} stops bleeding out.
+StandUp|En pie, sin gastar la acción.|On your feet, without spending the action.
+StareDown|Sostener la mirada|Stare down
+StartFrom|Parte de una leyenda, o de cero|Start from a legend, or from scratch
+StartingFunds|Dinero de bolsillo|Pocket money
+State|Estado|State
+StealHalf|Pierde {n} de Espíritu, la mitad|Loses {n} Spirit, half of it
+StealRest|Los {n} que sobran son daño que se reduce como siempre.|The {n} left over is damage, reduced as usual.
+StealText|Le arrancan {n} de Espíritu|{n} Spirit torn away
+Step.origen|De dónde vienes|Where you're from
+Step.oficio|Qué fuiste|What you were
+Step.atributos|Qué madera tienes|What you're made of
+Step.habilidades|Qué sabes hacer|What you can do
+Step.rasgos|Qué te distingue|What sets you apart
+Step.kungfu|A quién sirves y cómo luchas|Whom you serve, how you fight
+Step.aspectos|Qué se cuenta de ti|What they say of you
+Step.nombre|Cómo te llaman|What they call you
+Steps|Pasos|Steps
+Story|Historia|Story
+StudyText|Practica {n} días y cada uso cuesta el doble ({c} de Espíritu). Tras un éxito, fíjalo desde la hoja.|Practices for {n} days, and each use costs double ({c} Spirit). After a success, settle it from the sheet.
+Studying|En estudio, {n} días|Studying, {n} days
+StunOut|Cae inconsciente {n} minutos.|Falls unconscious for {n} minutes.
+StunText|Aturdido: −1D este asalto y el siguiente ({n} de {m}).|Stunned: −1D this round and the next ({n} of {m}).
+StunTip|Al llegar a {n} aturdimientos cae inconsciente|At {n} stuns, falls unconscious
+Stuns|aturdimientos|stuns
+Style|Estilo|Style
+Sub.urban|urbana|urban
+Sub.wilderness|en la naturaleza|wilderness
+Sub.mountains|en la montaña|mountains
+Sub.desert|en el desierto|desert
+Supporting|Es un secundario del Narrador|Is one of the Narrator's supporting characters
+Surprise|Por sorpresa|By surprise
+Symbol|Símbolo|Symbol
+TagAspect|Invocar un aspecto (1 de Espíritu, +2 Salvajes)|Tag an aspect (1 Spirit, +2 Wild)
+TagReroll|Invocar y repetir|Tag and reroll
+TagRerollTip|Gasta 1 de Espíritu, invoca un aspecto y repite toda la tirada|Spend 1 Spirit, tag an aspect and reroll everything
+Tagged|Invoca «{n}».|Tags “{n}”.
+TakeConsequence|Cambiar por una Consecuencia|Trade for a Consequence
+TakingEasy|Sin levantarse de la cama|Doing nothing but healing
+Talons|garras|talons
+Target|Blanco|Target
+TargetBlind|El blanco no ve|Target can't see
+TargetProne|El blanco está en el suelo|Target is prone
+TargetUnknown|Blanco|Target
+TeacherFail|El maestro saca {n} y no logra explicarlo.|The teacher rolls {n} and fails to get it across.
+TeacherKungFu|Kung Fu del maestro|Teacher's Kung Fu
+TeacherOk|El maestro saca {n}: tarda {d}.|The teacher rolls {n}: it takes {d}.
+TerrainDice|Dados del terreno|Terrain dice
+TerrainLabel|Terreno|Terrain
+TwoHealing|Dos tiradas de curación, con los Puntos de Resultado como bonificación.|Two healing rolls, with the Result Points as a bonus.
+TypeLabel|Tipo|Type
+Unarmed|A puño limpio|Bare hands
+UnarmedAttacker|El atacante va desarmado|Attacker is unarmed
+UnarmedAttacks|Golpes sin armas|Unarmed blows
+Undo|Deshacer|Undo
+Undone|Deshecho.|Undone.
+Untrained|No está entrenado: sube la dificultad|Untrained: raise the difficulty
+UseDestiny|Punto de Destino: dobla los dados propios (quedan {n})|Destiny Point: double own dice ({n} left)
+UseN|Uso {n}|Use {n}
+UsedToday|Usado hoy|Used today
+Uses|Usos por aventura|Uses per adventure
+VDamage.veryLight|Rozado|Very light damage
+VDamage.light|Daño leve|Light damage
+VDamage.heavy|Daño grave|Heavy damage
+VDamage.severe|Sin control|Out of control
+VDamage.destroyed|Destruido|Destroyed
+VDamageText.veryLight|−1D de maniobrabilidad este asalto y el siguiente.|−1D Maneuverability this round and the next.
+VDamageText.light|−1D de maniobrabilidad hasta repararlo; si está a 0D, baja un nivel la velocidad máxima.|−1D Maneuverability until repaired; at 0D, top speed drops one level.
+VDamageText.heavy|−2D de maniobrabilidad hasta repararlo; si está a 0D, baja dos niveles la velocidad máxima.|−2D Maneuverability until repaired; at 0D, top speed drops two levels.
+VDamageText.severe|Sin control: frena dos niveles por asalto hasta pararse o chocar.|Out of control: slows two levels a round until it stops or hits something.
+VDamageText.destroyed|No volverá a funcionar.|It will never run again.
+VFailText.slip1|Completa el movimiento, pero quien conduce va a −1D el resto del asalto.|It finishes the move, but the driver is at −1D for the rest of the round.
+VFailText.slip2|Avanza la mitad. Quien conduce va a −2D este asalto y −1D el siguiente.|It makes half the move. The driver is at −2D this round and −1D the next.
+VFailText.fall|Da vueltas sin control tras un cuarto del recorrido. No se mueve este asalto ni el siguiente.|It spins out a quarter of the way in. No movement this round or the next.
+VFailText.minor|Roza contra algo: daño de choque −3D.|It glances off something: collision damage −3D.
+VFailText.crash|Se estrella: daño de choque.|It smashes into something: collision damage.
+VFailText.major|El peor de los choques: +4D al daño.|The worst kind of crash: +4D to the damage.
+ValueDice|Valor (dados)|Value (dice)
+VehicleDodge|Esquiva del vehículo|Vehicle dodge
+Virtue.altruism|Altruismo|Altruism
+Virtue.justice|Justicia|Justice
+Virtue.individualism|Individualismo|Individualism
+Virtue.loyalty|Lealtad|Loyalty
+Virtue.courage|Coraje|Courage
+Virtue.truthfulness|Sinceridad|Truthfulness
+Virtue.wealth|Desprecio por la riqueza|Disregard for wealth
+Virtue.glory|Ansia de gloria|Desire for glory
+VirtueText.altruism|El bien ajeno antes que el propio.|Others' good before your own.
+VirtueText.justice|Lo recto, lo legal y lo razonable.|What is right, lawful and fair.
+VirtueText.individualism|Tu propio camino antes que el del grupo.|Your own path before the group's.
+VirtueText.loyalty|Fiel a tu palabra, a los tuyos y a tus deberes.|True to your word, your people and your duties.
+VirtueText.courage|Plantar cara al miedo, al dolor y a la derrota.|Facing fear, pain and defeat.
+VirtueText.truthfulness|Decir quién eres, sin engaño.|Showing who you are, without deceit.
+VirtueText.wealth|El dinero no te mueve.|Money doesn't move you.
+VirtueText.glory|Que tu nombre se recuerde.|Let your name be remembered.
+VirtueLabel|Virtud que encarnas|Virtue you embody
+Visibility|Visibilidad|Visibility
+WType.firearm|Arma de fuego|Firearm
+WType.sword|Espada|Sword
+WType.short|Hoja corta|Short blade
+WType.halberd|Alabarda|Halberd
+WType.stave|Vara|Stave
+WType.axe|Hacha|Axe
+WType.bludgeon|Contundente|Bludgeon
+WType.rope|Cuerda|Rope weapon
+WType.ranged|Arrojadiza o de tiro|Thrown or bow
+WType.explosive|Explosivo|Explosive
+WType.unarmed|Sin armas|Unarmed
+Waiting|Falta {n}.|Waiting for {n}.
+WhatHappens|Qué pasa si acepta|What happens if they accept
+Wild|Salvajes|Wild
+WildDice|Dados Salvajes (1 de Espíritu cada uno)|Wild Dice (1 Spirit each)
+WildDiceStance|Espíritu a gastar: {n} da dos Salvajes por punto|Spirit to spend: {n} gives two Wild Dice each
+WildOneCancel|Un 1 en el Dado Salvaje: cae el dado más alto.|A 1 on the Wild Die: the highest die is lost.
+WildOneComplicate|Un 1 en el Dado Salvaje: algo se complica.|A 1 on the Wild Die: something goes wrong.
+WildSix|¡Un 6 en el Dado Salvaje!|A 6 on the Wild Die!
+WithTeacher|Con maestro|With a teacher
+WithoutTeacher|Sin maestro|Without a teacher
+Working|Trabajando|Working
+Working2|Funciona|Working
+Worn|Puesta|Worn
+Wound.healthy|Ileso|Unhurt
+Wound.stunned|Aturdido|Stunned
+Wound.wounded|Herido|Wounded
+Wound.twice|Herido dos veces|Wounded twice
+Wound.incapacitated|Incapacitado|Incapacitated
+Wound.mortal|Herido de muerte|Mortally wounded
+Wound.killed|Muerto|Killed
+WoundShort.stunned|Dura dos asaltos|Lasts two rounds
+WoundShort.wounded|Hasta que sane|Until healed
+WoundShort.twice|Otra herida lo tumba|One more puts them down
+WoundShort.incapacitated|Inconsciente|Unconscious
+WoundShort.mortal|Se muere si nadie lo atiende|Dying unless someone helps
+WoundShort.killed|Que la tierra le sea leve|Rest in peace
+WoundText.wounded|Herido: al suelo, sin más acciones este asalto y −1D a todo.|Wounded: knocked down, no more actions this round and −1D to everything.
+WoundText.twice|Herido dos veces: al suelo, sin más acciones este asalto y −2D a todo.|Wounded twice: knocked down, no more actions this round and −2D to everything.
+WoundText.incapacitated|Incapacitado: inconsciente {n} minutos.|Incapacitated: unconscious for {n} minutes.
+WoundText.mortal|Herido de muerte: cada asalto, 2D contra los asaltos que lleve así.|Mortally wounded: each round, 2D against the rounds spent like this.
+WoundText.killed|Muerto.|Killed.
+Wounds|Heridas|Wounds
+XP|Experiencia|Experience
+XPLeft|Le quedan {n} de experiencia.|{n} experience left.
+XPShort|PX|XP

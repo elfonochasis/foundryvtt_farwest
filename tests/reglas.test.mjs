@@ -1,0 +1,14 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import * as R from "../module/reglas.mjs";
+const eq = assert.deepEqual;
+test("códigos de dados", () => { eq(R.parse("3D+2"), 11); eq(R.parse("−1D"), -3); eq(R.cod(11), "3D+2"); eq(R.cod(2), "+2"); eq(R.bono(-3), "−1D"); eq(R.parse("tonterías"), 0); });
+test("Dado Salvaje: un 1 anula el más alto y un 6 repite", () => { const a = R.lectura({ normales: [5, 4], salvaje: [1] }); eq([a.total, a.quitado, a.pifia], [5, 5, true]); const b = R.lectura({ normales: [2], salvaje: [6, 6, 3], fijo: 1 }); eq([b.total, b.critico], [18, true]); });
+test("Joss: dobles altos y bajos; el 3 es neutro", () => { eq(R.joss([5, 5, 2, 2, 3, 3]), { buena: [5], mala: [2], neutra: [3] }); eq(R.joss([3, 3], 1).mala, [3]); });
+test("ejemplo de Espíritu de la página 24", () => eq(R.espiritu({ reflexes: 14, strength: 7, wits: 9, toughness: 11, presence: 10, knack: 6 }, 12, 2), 22));
+test("daño y acumulación de heridas (página 151)", () => { eq([0, 1, 3, 4, 8, 9, 12, 13, 15, 16].map(R.nivelDano), [0, 1, 1, 2, 2, 4, 4, 5, 5, 6]); eq(R.acumula(2, 2), 3); eq(R.acumula(3, 2), 4); eq(R.acumula(4, 4), 5); eq(R.acumula(0, 6), 6); });
+test("curación", () => { eq(R.sana(3, 7), 2); eq(R.sana(2, 4), 3); eq(R.sana(4, 5), 4); eq(R.cura(4, 0), 3); eq(R.cura(4, -11), 5); });
+test("caída amortiguada de la página 72", () => eq(3 * R.caidaConHojas(60, 10), 9));
+test("alcance y escala", () => { eq([2, 15, 40, 90, 200].map(m => R.franja(m, [15, 45, 100])), ["point", "short", "medium", "long", null]); eq(R.escala(1, 3), { ataque: 2, defensa: 2, dano: 0 }); eq(R.escala(3, 1).dano, 2); });
+test("movimiento", () => { eq(R.movimiento("easy", "cruise").tira, false); eq(R.movimiento("moderate", "high"), { nivel: "moderate", extra: 0, tira: true, accion: true }); eq(R.movimiento("heroic", "allOut"), { nivel: "heroic", extra: 20, tira: true, accion: true }); });
+test("experiencia (página 234)", () => { eq(R.costeHabilidad(14), 4); eq(R.costeHabilidad(15), 5); eq(R.costeEspecialidad(9), 2); eq(R.costeAtributo(10), 30); });
