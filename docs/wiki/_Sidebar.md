@@ -12,3 +12,4 @@
 - [Arte del manual](Arte-del-manual.md)
 - [Dudas del manual](Dudas-del-manual.md)
 - [Lo que falta por probar](Lo-que-falta-por-probar.md)
+- [Traducir](Traducir.md)

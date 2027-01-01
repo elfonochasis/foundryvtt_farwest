@@ -4,7 +4,10 @@ export const RUTA = `systems/${ID}`;
 export const t = (k, d) => (d ? game.i18n.format(`FW.${k}`, d) : game.i18n.localize(`FW.${k}`));
 export const esES = () => String(game.i18n.lang ?? "es").startsWith("es");
 /** Elige idioma en los datos bilingües [español, inglés] de las tablas del manual. */
-export const tx = v => (Array.isArray(v) ? v[esES() ? 0 : 1] : v ?? "");
+/** Hash del texto español de un par [español, inglés]: su clave es «FW.Par.<hash>» en lang/*.json. */
+const hashPar = s => { let h = 0x811c9dc5; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
+const parTraducido = p => { const k = `FW.Par.${hashPar(p[0])}`; return globalThis.game?.i18n?.has?.(k, false) ? game.i18n.localize(k) : null; };
+export const tx = v => (Array.isArray(v) && parTraducido(v)) || (Array.isArray(v) ? v[esES() ? 0 : 1] : v ?? "");
 export const icono = n => `${RUTA}/assets/iconos/${n}.svg`;
 export const lee = k => game.settings.get(ID, k);
 
