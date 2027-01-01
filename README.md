@@ -26,6 +26,8 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 > Las reglas están comprobadas con los ejemplos del manual, y el sistema se ha probado en Foundry 14.371 con un Narrador y un jugador conectados a la vez. En la [wiki](docs/wiki/Lo-que-falta-por-probar.md) está lo probado y lo que falta.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_farwest/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 - **Pulsa** una recámara, una habilidad o un arma para tirar. **Mayús+clic** tira sin diálogo.
@@ -74,6 +76,10 @@ Está explicado en [Dudas del manual](docs/wiki/Dudas-del-manual.md). Lo que má
 - **Estrellas Errantes:** su plantilla da 24 de Espíritu y la fórmula, 26. Se usa el 24 impreso.
 - **Defensa de los sin rango:** su número fijo es la dificultad, tal cual. Hay un ajuste para usar la mayor entre esa y la del arma.
 - **Gente corriente:** el manual no dice qué armas lleva, así que llega sin ellas.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_farwest/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 
