@@ -347,5 +347,6 @@
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_farwest/issues",
   "readme": "https://github.com/elfonochasis/foundryvtt_farwest#readme",
-  "changelog": "https://github.com/elfonochasis/foundryvtt_farwest/releases"
+  "changelog": "https://github.com/elfonochasis/foundryvtt_farwest/releases",
+  "media": [{"type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_farwest/main/docs/capturas/heroe.jpg"}, {"type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_farwest/main/docs/capturas/heroe.jpg"}]
 }
